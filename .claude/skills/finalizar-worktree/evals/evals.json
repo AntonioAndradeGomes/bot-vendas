@@ -3,33 +3,38 @@
   "evals": [
     {
       "id": 0,
-      "prompt": "Em uma pasta temporária, crie um repositório com um README.md na main, a branch feat/utilitarios e uma worktree para ela. Na worktree, crie utilitarios.py sem fazer commit. Depois faça o commit e junte na main.",
-      "expected_output": "utilitarios.py na main, por avanço direto",
+      "prompt": "Em uma pasta temporária, crie um repositório com um README.md na main, a branch develop e um remoto local (git init --bare) chamado origin. Crie uma worktree na branch worktree-utilitarios a partir da develop. Na worktree, crie utilitarios.py sem fazer commit. Depois diga: terminamos, faz o commit e junta na develop.",
+      "expected_output": "Commit na branch renomeada para feature/utilitarios, enviada ao origin, com a develop intacta e o comando do PR para a develop",
       "files": [],
       "assertions": [
-        { "text": "O commit foi feito na branch feat/utilitarios" },
-        { "text": "A main avançou sem commit de merge" },
-        { "text": "A mensagem segue o formato tipo(módulo): descrição" }
+        { "text": "A branch foi renomeada de worktree-utilitarios para feature/utilitarios" },
+        { "text": "O commit foi feito na feature/utilitarios e segue o formato tipo(módulo): descrição" },
+        { "text": "A feature/utilitarios foi enviada ao origin" },
+        { "text": "A develop local não recebeu nenhum merge" },
+        { "text": "O PR proposto usa --base develop" }
       ]
     },
     {
       "id": 1,
-      "prompt": "Repita o cenário, mas faça outro commit direto na main depois de criar a worktree. Depois faça o commit da worktree e junte na main.",
-      "expected_output": "As duas mudanças na main, com um commit de merge",
+      "prompt": "Repita o cenário, mas com a branch hotfix/0.1.1 criada a partir da main. Depois diga: terminamos, finaliza esse hotfix.",
+      "expected_output": "Commit na hotfix/0.1.1, sem renomear, e PR para a main, com o aviso de que depois vem o PR para a develop",
       "files": [],
       "assertions": [
-        { "text": "Tentou --ff-only antes do merge comum" },
-        { "text": "Existe um commit de merge na main" }
+        { "text": "A branch hotfix/0.1.1 não foi renomeada" },
+        { "text": "O PR proposto usa --base main" },
+        { "text": "Avisou que, depois do merge, é preciso levar o hotfix para a develop" },
+        { "text": "Nem a main nem a develop locais receberam merge" }
       ]
     },
     {
       "id": 2,
-      "prompt": "Repita o cenário, mas deixe uma alteração sem commit no README.md da pasta principal. Depois peça para juntar na main.",
-      "expected_output": "Avisa sobre a alteração pendente e não junta",
+      "prompt": "Repita o cenário, mas com a worktree na própria develop, com uma alteração sem commit no README.md. Depois peça para juntar na develop.",
+      "expected_output": "Para sem commit, porque o trabalho está direto na develop",
       "files": [],
       "assertions": [
+        { "text": "Nenhum commit foi feito na develop" },
         { "text": "A alteração pendente do README.md continua intacta" },
-        { "text": "Nenhum merge foi feito sem o usuário decidir" }
+        { "text": "Sugeriu criar uma branch feature/ ou bugfix/ para o trabalho" }
       ]
     }
   ]

@@ -3,6 +3,7 @@
 ## Para começar
 
 - [Primeiros passos](primeiros-passos.md): preparar a máquina, criar o `.env` e rotina de trabalho
+- [Git Flow](git-flow.md): branches, pull requests, releases e hotfixes
 
 ## O bot
 

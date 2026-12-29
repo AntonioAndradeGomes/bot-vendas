@@ -107,7 +107,7 @@ Quando duas requisições podem mexer no mesmo registro, use `select_for_update(
 1. Rode `uv run manage.py makemigrations` e leia o arquivo gerado.
 2. Rode `uv run manage.py migrate`.
 3. Para mudar dados, use `makemigrations --empty <app>`, com `apps.get_model()` e a operação inversa.
-4. Não altere migração que já foi para a `main`. Crie outra.
+4. Não altere migração que já entrou na `develop` ou na `main`. Crie outra.
 
 ## Evite
 

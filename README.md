@@ -58,6 +58,7 @@ bot-vendas/
 Comece pelo [índice da documentação](doc/README.md). Os atalhos mais usados:
 
 - [Primeiros passos](doc/primeiros-passos.md)
+- [Git Flow](doc/git-flow.md)
 - [Regras e fluxos do bot](doc/bot/README.md)
 - [Como o Claude está configurado](doc/estrutura.md)
 

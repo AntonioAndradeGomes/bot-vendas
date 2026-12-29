@@ -42,8 +42,9 @@ jobs:
 
             - Corrija só o que está errado. Não acrescente histórico de mudanças.
             - Não altere regras em doc/bot/. Se divergirem do código, relate no PR.
-            - Se corrigiu algo, crie a branch docs/sincronizacao-${{ github.run_id }}, faça o commit,
-              envie e abra um PR em português com `gh pr create`.
+            - Se corrigiu algo, crie a branch feature/sincronizacao-docs-${{ github.run_id }} a partir
+              da develop, faça o commit, envie e abra um PR em português com
+              `gh pr create --base develop`. Sem Co-Authored-By nem rodapé do Claude Code.
             - Se está tudo certo, não abra PR.
           claude_args: |
             --model sonnet

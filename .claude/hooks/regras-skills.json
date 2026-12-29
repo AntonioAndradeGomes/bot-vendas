@@ -119,7 +119,7 @@
     "finalizar-worktree": {
       "prioridade": 8,
       "palavras": ["worktree*", "merge"],
-      "intencoes": ["(commit|junt|merge)\\w*.*(na|para a?|to|com a) (main|master)"]
+      "intencoes": ["(commit|junt|merge|finaliz|termin)\\w*.*(na|para a?|to|com a) (main|master|develop)"]
     },
     "criador-de-skills": {
       "prioridade": 7,

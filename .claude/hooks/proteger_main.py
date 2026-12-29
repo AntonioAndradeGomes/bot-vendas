@@ -1,4 +1,4 @@
-"""PreToolUse: impede editar arquivos do projeto direto na branch principal.
+"""PreToolUse: impede editar arquivos do projeto direto na main ou na develop (Git Flow).
 
 Libera quando o arquivo está fora do repositório, é ignorado pelo Git ou ainda não há commits.
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from comum import arquivo_editado, git, ler_entrada, pasta_existente, responder
 
-BRANCHES_PROTEGIDAS = {"main", "master"}
+BRANCHES_PROTEGIDAS = {"main", "master", "develop"}
 PASTA_DO_GIT = ("rev-parse", "--path-format=absolute", "--git-common-dir")
 
 
@@ -34,8 +34,9 @@ def main() -> None:
         "PreToolUse",
         permissionDecision="deny",
         permissionDecisionReason=(
-            "Edição bloqueada: esta é a branch principal. Crie uma branch antes, por exemplo "
-            "`git switch -c feat/descricao-curta`, e repita a edição."
+            "Edição bloqueada: a main e a develop só recebem código por pull request. Crie uma "
+            "branch a partir da develop, por exemplo `git switch -c feature/descricao-curta`, ou "
+            "uma `hotfix/X.Y.Z` a partir da main, e repita a edição. Veja doc/git-flow.md."
         ),
     )
 

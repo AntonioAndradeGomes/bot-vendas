@@ -7,12 +7,13 @@ edita um arquivo.
 | Momento | Script | O que faz |
 |---|---|---|
 | Você envia um pedido | `sugerir_skills.py` | Sugere as skills que combinam |
-| Antes de editar | `proteger_main.py` | Bloqueia edição na `main` ou `master` |
+| Antes de editar | `proteger_main.py` | Bloqueia edição na `main`, `master` ou `develop` |
 | Depois de editar | `conferir_edicao.py` | Formata, confere e testa o arquivo |
 
-## Proteção da branch principal
+## Proteção da main e da develop
 
-O Claude recebe o aviso e cria uma branch. A edição continua liberada quando:
+No [Git Flow](git-flow.md), a `main` e a `develop` só recebem código por pull request. O Claude
+recebe o aviso e cria uma branch `feature/`, `bugfix/` ou `hotfix/`. A edição continua liberada quando:
 
 - o repositório ainda não tem nenhum commit;
 - o arquivo é ignorado pelo Git, como as anotações em `.claude/tarefas/`;
