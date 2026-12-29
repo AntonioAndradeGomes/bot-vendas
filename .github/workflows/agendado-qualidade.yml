@@ -34,6 +34,15 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         if: steps.modulo.outputs.pasta != ''
 
+      # O settings.py exige a SECRET_KEY. Nos testes o valor não importa: gera uma por execução,
+      # oculta nos logs, em vez de deixar uma chave escrita no repositório.
+      - name: Gerar uma SECRET_KEY só para esta execução
+        if: steps.modulo.outputs.pasta != ''
+        run: |
+          chave=$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')
+          echo "::add-mask::$chave"
+          echo "SECRET_KEY=$chave" >> "$GITHUB_ENV"
+
       - run: uv sync
         if: steps.modulo.outputs.pasta != ''
 

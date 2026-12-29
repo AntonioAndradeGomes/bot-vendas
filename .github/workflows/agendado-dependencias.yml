@@ -26,6 +26,14 @@ jobs:
 
       - uses: astral-sh/setup-uv@v7
 
+      # O settings.py exige a SECRET_KEY. Nos testes o valor não importa: gera uma por execução,
+      # oculta nos logs, em vez de deixar uma chave escrita no repositório.
+      - name: Gerar uma SECRET_KEY só para esta execução
+        run: |
+          chave=$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')
+          echo "::add-mask::$chave"
+          echo "SECRET_KEY=$chave" >> "$GITHUB_ENV"
+
       - name: Procurar atualizações e falhas de segurança
         id: busca
         run: |

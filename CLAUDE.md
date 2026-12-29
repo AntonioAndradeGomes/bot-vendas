@@ -83,6 +83,9 @@ As que mais causam erro:
 - **Branch**: `tipo/descricao-curta` (ex.: `feat/carrinho`, `fix/total-do-pedido`)
 - **Commit**: Conventional Commits, com a descrição em português (`feat(pedidos): cancela Pix vencido`)
 - Não edite direto na `main`: um hook bloqueia. Crie a branch antes.
+- **Sem atribuição ao Claude**: nenhum commit leva a linha `Co-Authored-By: Claude`, e nenhum pull
+  request leva o rodapé `🤖 Generated with Claude Code`. Vale também para quem usa o agent
+  `fluxo-git`, as skills e as automações do GitHub Actions.
 
 ## Skills
 
