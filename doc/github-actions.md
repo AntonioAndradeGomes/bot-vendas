@@ -1,5 +1,13 @@
 # GitHub Actions
 
+## CI
+
+O `ci.yml` roda em cada pull request e em cada envio à `main`. Ele confere o lint e o formato com o
+Ruff, os tipos com o Pyright, o `manage.py check` e os testes. Não usa o Claude nem gasta créditos, por
+isso já vem ligado. Enquanto o projeto não tiver testes, o passo do pytest só deixa um aviso.
+
+## Automações com o Claude
+
 Quatro automações usam o Claude dentro do GitHub. **Todas vêm desligadas**, porque consomem créditos.
 
 | Arquivo | Quando roda | O que faz | Liga com |
@@ -11,7 +19,7 @@ Quatro automações usam o Claude dentro do GitHub. **Todas vêm desligadas**, p
 
 Os horários são de Brasília. As rotinas entregam o resultado em um PR, e nada entra na `main` sem você.
 
-## Ativar
+### Ativar
 
 1. Envie o projeto para o GitHub.
 2. Instale o [aplicativo do Claude](https://github.com/apps/claude) no repositório.
@@ -32,7 +40,7 @@ salve como `CLAUDE_CODE_OAUTH_TOKEN` e troque, nos arquivos, a linha `anthropic_
 claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 ```
 
-## Custos
+### Custos
 
 Cada execução gasta créditos do Claude e minutos do GitHub. O repositório de referência estima de 10 a 50
 dólares por mês com tudo ligado, mas o valor depende do modelo e da quantidade de PRs. Comece só pela
@@ -40,7 +48,7 @@ revisão de PRs, acompanhe o gasto no Console e defina um limite lá.
 
 Para gastar menos, reduza o `--max-turns` ou troque o `--model` no arquivo.
 
-## Situação
+### Situação
 
 O projeto já está no GitHub, mas estas automações ainda não rodaram, porque seguem desligadas. Ao
 ativar, teste primeiro com um PR pequeno. As rotinas podem ser disparadas à mão na aba **Actions**,
