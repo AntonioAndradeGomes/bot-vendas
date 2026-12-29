@@ -28,6 +28,12 @@ Preferências só suas vão em `CLAUDE.local.md`, que não entra no Git.
 A proibição vale para a leitura de arquivos pelo Claude. Ela não torna o `.env` secreto: um programa do
 projeto continua podendo ler. Em desenvolvimento, use só chaves de teste.
 
+### Atribuição (`attribution`)
+
+Os campos `commit` e `pr` vazios fazem o Claude Code não acrescentar a linha `Co-Authored-By: Claude`
+nos commits nem o rodapé `🤖 Generated with Claude Code` nos pull requests. O `CLAUDE.md` repete a
+regra, para valer também no agent `fluxo-git` e no GitHub Actions.
+
 ### Hooks
 
 Veja [Hooks](hooks.md).
