@@ -1,0 +1,61 @@
+# Nos dias 1º e 15, atualiza as dependências, roda os testes e abre um PR.
+# Desligado até existir a variável CLAUDE_ROTINAS = true no repositório. Veja doc/github-actions.md
+name: Agendado - Dependências
+
+on:
+  schedule:
+    - cron: "0 13 1,15 * *" # 10h em Brasília
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  dependencias:
+    if: vars.CLAUDE_ROTINAS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Procurar atualizações e falhas de segurança
+        id: busca
+        run: |
+          uv sync
+          uv lock --upgrade --dry-run > /tmp/atualizacoes.txt 2>&1
+          uv export --format requirements-txt --no-hashes --no-emit-project > /tmp/requisitos.txt
+          uvx pip-audit -r /tmp/requisitos.txt > /tmp/seguranca.txt 2>&1 || falhas=true
+          cat /tmp/atualizacoes.txt /tmp/seguranca.txt
+          if [ -n "$falhas" ] || grep -qE '^(Update|Add|Remove)' /tmp/atualizacoes.txt; then
+            mkdir -p .claude/tarefas
+            cat /tmp/atualizacoes.txt /tmp/seguranca.txt > .claude/tarefas/dependencias.txt
+            echo "existem=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: anthropics/claude-code-action@v1
+        if: steps.busca.outputs.existem == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Atualize as dependências do projeto. A lista de atualizações e de falhas de segurança está
+            em .claude/tarefas/dependencias.txt, que não vai para o Git.
+
+            - Comece pelas falhas de segurança.
+            - Atualize um pacote por vez com `uv lock --upgrade-package <pacote>` e `uv sync`.
+            - Rode `uv run pytest` e `uv run manage.py check`. Se falhar, desfaça aquele pacote.
+            - Versão principal nova (de 6 para 7, por exemplo): só relate no PR, não atualize.
+            - Se atualizou algo, crie a branch chore/dependencias-${{ github.run_id }}, faça o commit,
+              envie e abra um PR em português com `gh pr create`, listando a versão antiga e a nova.
+            - Se nada pôde ser atualizado, não abra PR.
+          claude_args: |
+            --model sonnet
+            --max-turns 40
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(uv lock:*),Bash(uv sync:*),Bash(uv run pytest:*),Bash(uv run manage.py check:*),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git restore:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*)"

@@ -1,0 +1,36 @@
+{
+  "skill_name": "finalizar-worktree",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Em uma pasta temporária, crie um repositório com um README.md na main, a branch feat/utilitarios e uma worktree para ela. Na worktree, crie utilitarios.py sem fazer commit. Depois faça o commit e junte na main.",
+      "expected_output": "utilitarios.py na main, por avanço direto",
+      "files": [],
+      "assertions": [
+        { "text": "O commit foi feito na branch feat/utilitarios" },
+        { "text": "A main avançou sem commit de merge" },
+        { "text": "A mensagem segue o formato tipo(módulo): descrição" }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Repita o cenário, mas faça outro commit direto na main depois de criar a worktree. Depois faça o commit da worktree e junte na main.",
+      "expected_output": "As duas mudanças na main, com um commit de merge",
+      "files": [],
+      "assertions": [
+        { "text": "Tentou --ff-only antes do merge comum" },
+        { "text": "Existe um commit de merge na main" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Repita o cenário, mas deixe uma alteração sem commit no README.md da pasta principal. Depois peça para juntar na main.",
+      "expected_output": "Avisa sobre a alteração pendente e não junta",
+      "files": [],
+      "assertions": [
+        { "text": "A alteração pendente do README.md continua intacta" },
+        { "text": "Nenhum merge foi feito sem o usuário decidir" }
+      ]
+    }
+  ]
+}

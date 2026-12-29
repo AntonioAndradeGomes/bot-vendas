@@ -1,0 +1,58 @@
+# Todo domingo, sorteia um módulo de apps/, corrige problemas claros e abre um PR.
+# Desligado até existir a variável CLAUDE_ROTINAS = true no repositório. Veja doc/github-actions.md
+name: Agendado - Qualidade do código
+
+on:
+  schedule:
+    - cron: "0 11 * * 0" # 8h em Brasília
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  qualidade:
+    if: vars.CLAUDE_ROTINAS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Sortear um módulo
+        id: modulo
+        run: |
+          pasta=$(find apps -mindepth 1 -maxdepth 1 -type d ! -name '__pycache__' 2>/dev/null | shuf -n 1)
+          echo "pasta=$pasta" >> "$GITHUB_OUTPUT"
+          echo "Módulo: ${pasta:-nenhum}"
+
+      - uses: astral-sh/setup-uv@v7
+        if: steps.modulo.outputs.pasta != ''
+
+      - run: uv sync
+        if: steps.modulo.outputs.pasta != ''
+
+      - uses: anthropics/claude-code-action@v1
+        if: steps.modulo.outputs.pasta != ''
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Revise o módulo ${{ steps.modulo.outputs.pasta }} com a lista de
+            .claude/agents/revisor-de-codigo.md.
+
+            - Corrija só problemas claros, sem mudar comportamento nem reescrever por estilo.
+            - Dúvida sobre regra do bot vira item no PR, não correção.
+            - Rode `uv run ruff check .`, `uv run pyright` e `uv run pytest`. Se uma correção fizer um
+              teste falhar, desfaça.
+            - Se corrigiu algo, crie a branch fix/qualidade-${{ github.run_id }}, faça o commit, envie
+              e abra um PR em português com `gh pr create`.
+            - Se não há o que corrigir, não abra PR.
+          claude_args: |
+            --model sonnet
+            --max-turns 35
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(uv run ruff:*),Bash(uv run pyright:*),Bash(uv run pytest:*),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*)"

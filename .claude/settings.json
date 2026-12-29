@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "INSIDE_CLAUDE_CODE": "1",
+    "PYTHONUTF8": "1",
+    "BASH_DEFAULT_TIMEOUT_MS": "420000",
+    "BASH_MAX_TIMEOUT_MS": "420000"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run pyright *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.producao)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run", "--no-sync", "--project", "${CLAUDE_PROJECT_DIR}",
+              "python", "-X", "utf8", "${CLAUDE_PROJECT_DIR}/.claude/hooks/sugerir_skills.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run", "--no-sync", "--project", "${CLAUDE_PROJECT_DIR}",
+              "python", "-X", "utf8", "${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger_main.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run", "--no-sync", "--project", "${CLAUDE_PROJECT_DIR}",
+              "python", "-X", "utf8", "${CLAUDE_PROJECT_DIR}/.claude/hooks/conferir_edicao.py"
+            ],
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Regras de sugestão de skills",
+  "type": "object",
+  "required": ["configuracao", "pontos", "pastas", "skills"],
+  "additionalProperties": false,
+  "definitions": {
+    "lista": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "pontos": { "type": "integer", "minimum": 1 }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "configuracao": {
+      "type": "object",
+      "required": ["pontuacaoMinima", "maximoDeSkills"],
+      "additionalProperties": false,
+      "properties": {
+        "pontuacaoMinima": { "type": "integer", "minimum": 1, "description": "Pontos para a skill ser sugerida" },
+        "maximoDeSkills": { "type": "integer", "minimum": 1, "maximum": 10, "description": "Quantas skills mostrar" }
+      }
+    },
+    "pontos": {
+      "type": "object",
+      "description": "Quanto vale cada tipo de sinal",
+      "required": ["palavra", "intencao", "caminho", "pasta", "codigo"],
+      "additionalProperties": { "$ref": "#/definitions/pontos" }
+    },
+    "pastas": {
+      "type": "object",
+      "description": "Pasta citada no pedido e a skill que ela indica",
+      "additionalProperties": { "type": "string" }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "prioridade": { "type": "integer", "minimum": 1, "maximum": 10, "description": "Desempate; a maior vem primeiro" },
+          "palavras": { "$ref": "#/definitions/lista", "description": "Palavras inteiras; * no fim aceita qualquer terminação" },
+          "intencoes": { "$ref": "#/definitions/lista", "description": "Expressões regulares, sem acento e em minúsculas" },
+          "caminhos": { "$ref": "#/definitions/lista", "description": "Padrões de arquivo, como **/models.py" },
+          "codigo": { "$ref": "#/definitions/lista", "description": "Trechos literais de código colados no pedido" },
+          "excluir": { "$ref": "#/definitions/lista", "description": "Expressões regulares que descartam a skill" },
+          "relacionadas": { "$ref": "#/definitions/lista", "description": "Skills citadas junto" }
+        }
+      }
+    }
+  }
+}

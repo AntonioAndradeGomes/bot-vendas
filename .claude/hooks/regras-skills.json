@@ -1,0 +1,131 @@
+{
+  "$schema": "./regras-skills.schema.json",
+  "configuracao": { "pontuacaoMinima": 4, "maximoDeSkills": 5 },
+  "pontos": { "palavra": 2, "intencao": 4, "caminho": 4, "pasta": 4, "codigo": 3 },
+  "pastas": {
+    "templates": "templates-django",
+    "tests": "testes-pytest-django",
+    "doc/bot": "fluxos-do-bot",
+    "doc": "sincronizar-docs",
+    ".claude/skills": "criador-de-skills"
+  },
+  "skills": {
+    "fluxos-do-bot": {
+      "prioridade": 10,
+      "palavras": ["bot", "menu*", "conversa*", "carrinho*", "pedido*", "endereco*", "cep", "atendente", "pix", "pagamento*", "status do pedido", "cliente*"],
+      "intencoes": ["(pix|pedido|pagamento).*(venc|cancel|expir|recus|aprov)", "(regra|fluxo).*(bot|pedido|carrinho|endereco|pagamento|conversa)", "(cri|faz|mont|implement|ajust|alter|mud)\\w*.*(menu|carrinho|pedido|endereco|pagamento|conversa)"],
+      "caminhos": ["doc/bot/*.md"],
+      "relacionadas": ["integracao-waha", "modelos-django"]
+    },
+    "integracao-waha": {
+      "prioridade": 9,
+      "palavras": ["waha", "whatsapp", "zap", "webhook*", "qr code", "chatid", "lid"],
+      "intencoes": ["(envi|mand|receb|respond)\\w*.*(mensage|whatsapp|zap|aviso)"],
+      "codigo": ["sendText", "@c.us", "@lid", "X-Api-Key", "X-Webhook"],
+      "relacionadas": ["fluxos-do-bot", "tarefas-segundo-plano"]
+    },
+    "modelos-django": {
+      "prioridade": 7,
+      "palavras": ["model*", "modelo*", "queryset*", "migracao", "migracoes", "migration*", "banco", "tabela*", "consulta*", "orm", "n+1", "admin", "painel"],
+      "intencoes": ["(cri|adicion|modela|alter|ajust)\\w*.*(model|modelo|campo|tabela)\\b", "(otimiz|melhor)\\w*.*(consulta|query|banco)"],
+      "caminhos": ["**/models.py", "**/models/*.py", "**/migrations/*.py", "**/admin.py"],
+      "codigo": ["models.Model", "objects.filter", "select_related", "prefetch_related"],
+      "relacionadas": ["testes-pytest-django"]
+    },
+    "formularios-django": {
+      "prioridade": 7,
+      "palavras": ["formulario*", "form", "forms", "modelform", "validacao", "validacoes", "validar"],
+      "intencoes": ["(cri|adicion|valid|ajust)\\w*.*(formulario|\\bforms?\\b|campo do form)"],
+      "caminhos": ["**/forms.py", "**/forms/*.py"],
+      "codigo": ["forms.Form", "ModelForm", "is_valid(", "cleaned_data"],
+      "relacionadas": ["padroes-htmx", "templates-django"]
+    },
+    "templates-django": {
+      "prioridade": 6,
+      "palavras": ["template*", "html", "pagina*", "tela*", "layout", "catalogo"],
+      "intencoes": ["(cri|adicion|mont|ajust)\\w*.*(template|pagina|tela|catalogo)"],
+      "caminhos": ["**/*.html", "**/templatetags/*.py"],
+      "codigo": ["{% extends", "{% block", "{% include", "{% for"],
+      "relacionadas": ["padroes-htmx"]
+    },
+    "padroes-htmx": {
+      "prioridade": 7,
+      "palavras": ["htmx", "parcial", "parciais", "ajax", "dinamic*", "sem recarregar"],
+      "intencoes": ["(atualiz|troc|carreg)\\w*.*sem recarregar", "(adicion|remov)\\w*.*(ao|do) carrinho"],
+      "caminhos": ["**/_*.html"],
+      "codigo": ["hx-get", "hx-post", "hx-target", "hx-swap", "HX-Request"],
+      "relacionadas": ["templates-django", "formularios-django"]
+    },
+    "tarefas-segundo-plano": {
+      "prioridade": 7,
+      "palavras": ["celery", "fila*", "segundo plano", "agendad*", "agendar", "cron", "worker*", "vencid*", "expir*"],
+      "intencoes": ["(cancel|avis|envi)\\w*.*(depois de|apos|a cada|em \\d+ min)", "(roda|execut)\\w*.*(a cada|todo dia|segundo plano)"],
+      "caminhos": ["**/tasks.py", "**/tarefas.py", "**/management/commands/*.py"],
+      "codigo": ["@shared_task", "@task", ".enqueue(", ".delay("],
+      "relacionadas": ["modelos-django", "testes-pytest-django"]
+    },
+    "testes-pytest-django": {
+      "prioridade": 9,
+      "palavras": ["test*", "pytest", "fixture*", "factory", "factories", "mock*", "tdd", "cobertura"],
+      "intencoes": ["(escrev|cri|adicion|corrig|faz|rod)\\w*.*\\btestes?\\b"],
+      "caminhos": ["**/test_*.py", "**/conftest.py", "**/factories.py"],
+      "codigo": ["@pytest", "def test_", "pytest.mark"],
+      "relacionadas": ["depuracao-sistematica"]
+    },
+    "depuracao-sistematica": {
+      "prioridade": 9,
+      "palavras": ["bug*", "erro", "erros", "falha*", "falhando", "quebr*", "traceback", "excecao", "debug*", "depur*"],
+      "intencoes": ["(corrig|consert|resolv|investig|arrum)\\w*.*(bug|erro|falha|problema)", "nao (funciona|abre|roda|carrega|salva|responde|envia)", "por ?que.*(erro|falha|quebr|nao)"],
+      "codigo": ["Traceback (most recent call last)"],
+      "excluir": ["erro de digitacao", "erro de portugues"],
+      "relacionadas": ["testes-pytest-django", "django-extensions"]
+    },
+    "django-extensions": {
+      "prioridade": 5,
+      "palavras": ["show_urls", "shell_plus", "list_model_info", "print_settings", "django-extensions", "runscript"],
+      "intencoes": ["(quais|list|mostr)\\w*.*(rotas|urls|models|modelos|configuracoes)"]
+    },
+    "preparar-tarefa": {
+      "prioridade": 6,
+      "palavras": ["contexto", "explorar"],
+      "intencoes": ["prepar\\w*.*(tarefa|funcionalidade)", "(comecar|iniciar|entender)\\w*.*(tarefa|funcionalidade|projeto|codigo)"]
+    },
+    "tarefa": {
+      "prioridade": 6,
+      "palavras": ["issue*", "ticket*"],
+      "intencoes": ["(resolv|implement|trabalh|peg|faz)\\w*.*(issue|ticket|#\\d+)"],
+      "relacionadas": ["preparar-tarefa", "qualidade-codigo", "resumo-pr"]
+    },
+    "revisar-pr": {
+      "prioridade": 7,
+      "palavras": ["pr", "pull request*"],
+      "intencoes": ["(revis|avali|olh|analis)\\w*.*(\\bpr\\b|pull request)"]
+    },
+    "resumo-pr": {
+      "prioridade": 6,
+      "palavras": ["pr", "pull request*"],
+      "intencoes": ["(resum|descri|abr|cri|escrev)\\w*.*(\\bpr\\b|pull request|mudancas da branch)"]
+    },
+    "qualidade-codigo": {
+      "prioridade": 6,
+      "palavras": ["lint", "ruff", "pyright", "qualidade"],
+      "intencoes": ["(confer|verific|analis|chec)\\w*.*(qualidade|codigo|tipos|lint)"]
+    },
+    "sincronizar-docs": {
+      "prioridade": 5,
+      "palavras": ["documentacao", "docs", "readme"],
+      "intencoes": ["(atualiz|confer|verific|sincroniz|revis)\\w*.*(documentacao|\\bdocs?\\b|readme)"]
+    },
+    "finalizar-worktree": {
+      "prioridade": 8,
+      "palavras": ["worktree*", "merge"],
+      "intencoes": ["(commit|junt|merge)\\w*.*(na|para a?|to|com a) (main|master)"]
+    },
+    "criador-de-skills": {
+      "prioridade": 7,
+      "palavras": ["skill*"],
+      "intencoes": ["(cri|melhor|escrev|atualiz|ajust)\\w*.*\\bskills?\\b"],
+      "caminhos": ["**/SKILL.md"]
+    }
+  }
+}

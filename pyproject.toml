@@ -1,0 +1,50 @@
+[project]
+name = "bot-vendas"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1.4",
+    "python-dotenv>=1.2.5",
+]
+
+[dependency-groups]
+dev = [
+    "django-extensions>=4.1",
+    "django-stubs>=6.1.4",
+    "factory-boy>=3.3.3",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "pytest-mock>=3.17.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+# E/W/F: erros básicos, I: ordem dos imports, UP: Python moderno, B: armadilhas comuns,
+# DJ: boas práticas do Django, ANN: tipos em funções, SIM: simplificações
+select = ["E", "W", "F", "I", "UP", "B", "DJ", "ANN", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"manage.py" = ["ANN"]
+"tests/**" = ["ANN"]
+
+[tool.pyright]
+include = ["apps", "config", "tests"]
+exclude = ["**/migrations", "**/__pycache__"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+# As classes Meta do Django e do Factory Boy disparam estes dois avisos sem haver erro
+reportIncompatibleVariableOverride = false
+reportPrivateImportUsage = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = ["-ra"]

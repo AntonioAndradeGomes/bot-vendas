@@ -1,0 +1,8 @@
+# Preferências pessoais
+settings.local.json
+
+# Anotações de cada tarefa
+tarefas/
+
+# Cópias de trabalho criadas pelo Claude
+worktrees/

@@ -1,0 +1,51 @@
+# Todo dia 1º, compara a documentação com o código e abre um PR se algo estiver errado.
+# Desligado até existir a variável CLAUDE_ROTINAS = true no repositório. Veja doc/github-actions.md
+name: Agendado - Documentação
+
+on:
+  schedule:
+    - cron: "0 12 1 * *" # 9h em Brasília
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  documentacao:
+    if: vars.CLAUDE_ROTINAS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Procurar mudanças no código
+        id: mudancas
+        run: |
+          if [ -n "$(git log --since='31 days ago' --name-only --pretty=format: -- '*.py' '*.html' pyproject.toml .claude)" ]; then
+            echo "existem=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nenhuma mudança no último mês."
+          fi
+
+      - uses: anthropics/claude-code-action@v1
+        if: steps.mudancas.outputs.existem == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Leia .claude/skills/sincronizar-docs/SKILL.md e siga os passos para o último mês.
+
+            - Corrija só o que está errado. Não acrescente histórico de mudanças.
+            - Não altere regras em doc/bot/. Se divergirem do código, relate no PR.
+            - Se corrigiu algo, crie a branch docs/sincronizacao-${{ github.run_id }}, faça o commit,
+              envie e abra um PR em português com `gh pr create`.
+            - Se está tudo certo, não abra PR.
+          claude_args: |
+            --model sonnet
+            --max-turns 30
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*)"

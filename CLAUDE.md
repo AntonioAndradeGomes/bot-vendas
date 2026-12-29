@@ -1,0 +1,118 @@
+# Bot de vendas no WhatsApp
+
+Bot de WhatsApp com catálogo web para uma loja de produtos de limpeza. O cliente conversa por menus
+numerados, escolhe os produtos no site e acompanha o pedido pela conversa. É um MVP.
+
+Responda, comente e documente em português do Brasil.
+
+## Resumo técnico
+
+- **Linguagem**: Python 3.13, com `uv`
+- **Framework**: Django 6.1, com o painel administrativo para produtos e pedidos
+- **Banco**: SQLite agora; Postgres antes de ir para produção
+- **Catálogo**: templates do Django com HTMX (HTMX ainda não instalado)
+- **WhatsApp**: WAHA em Docker, com menus numerados (ainda não configurado)
+- **Testes**: `uv run pytest`
+- **Lint e formato**: `uv run ruff check .` e `uv run ruff format .`
+- **Tipos**: `uv run pyright`
+
+## Pastas
+
+- `config/`: configurações e rotas principais
+- `apps/`: um módulo Django por assunto (ex.: `apps/pedidos/`)
+- `templates/`: páginas; parciais do HTMX começam com `_`
+- `tests/`: testes, espelhando `apps/`
+- `doc/`: documentação. As regras do negócio ficam em `doc/bot/`
+- `.claude/`: skills, agents, commands e hooks
+
+## Regras do bot
+
+Antes de mexer em conversa, carrinho, pedido, pagamento ou endereço, leia o arquivo do fluxo em
+`doc/bot/`. As regras de lá foram validadas com o dono do projeto: não mude nem complete uma regra
+por conta própria. Se faltar uma definição, pergunte.
+
+As que mais causam erro:
+
+- O bot só responde a quem escreveu e só inicia mensagem para avisos de um pedido existente. Nunca
+  faça disparo em massa: o WAHA não é oficial e o número pode ser bloqueado.
+- O envio de mensagens passa por uma camada própria. Nenhuma regra de negócio chama o WAHA direto.
+- O pedido nasce em "Confirmar pedido", como `aguardando_pagamento`.
+- Pix não pago em 30 minutos cancela o pedido e mantém o carrinho.
+- Frete, área de entrega e editar ou excluir endereço estão fora do MVP.
+
+## Estilo de código
+
+- Nomes do domínio em português (`Pedido`, `carrinho_vazio`); termos técnicos ficam em inglês
+  (`view`, `queryset`). Identificadores sem acento.
+- Tipos obrigatórios em funções. Evite `Any`; prefira o tipo certo ou `object`.
+- Retorne cedo em vez de aninhar condicionais. Prefira composição a herança.
+- Dinheiro é sempre `Decimal`, nunca `float`.
+- Textos para o cliente em português, no tom das mensagens de `doc/bot/`.
+
+## Regras críticas
+
+### Erros
+- Nunca engula um erro em silêncio. Registre no log com contexto (número do pedido, operação).
+- Não grave telefone, endereço nem conteúdo de conversa no log.
+- Sempre dê um retorno ao usuário: mensagem do Django no site, texto do bot na conversa.
+
+### Views
+- Prefira views em função e restrinja o método com `require_GET`, `require_POST` ou equivalente.
+- Devolva o código HTTP correto. Use `select_related()` e `prefetch_related()` para evitar N+1.
+- Regra de negócio fica no model ou no queryset, não na view.
+
+### Templates e HTMX
+- Páginas estendem `base.html`; respostas do HTMX usam parciais (`_carrinho.html`).
+- Todo pedido HTMX tem indicador de carregamento e desabilita o botão durante o envio.
+
+### Webhooks e tarefas
+- Confira a assinatura antes de confiar no corpo da requisição.
+- Tudo que recebe webhook ou roda em segundo plano precisa ser idempotente.
+
+### Segredos
+- Senhas, tokens e a `SECRET_KEY` ficam no `.env`, que não vai para o Git.
+
+## Testes
+
+- Escreva primeiro o teste que falha, depois o código (TDD).
+- Teste o comportamento, não a implementação. Use Factory Boy para criar dados.
+- Simule WAHA, gateway de pagamento e consulta de CEP: nenhum teste acessa a rede.
+
+## Git
+
+- **Branch**: `tipo/descricao-curta` (ex.: `feat/carrinho`, `fix/total-do-pedido`)
+- **Commit**: Conventional Commits, com a descrição em português (`feat(pedidos): cancela Pix vencido`)
+- Não edite direto na `main`: um hook bloqueia. Crie a branch antes.
+
+## Skills
+
+Veja se alguma skill se aplica antes de começar:
+
+- Conversa, menus e regras do negócio → `fluxos-do-bot`
+- Enviar ou receber mensagens → `integracao-waha`
+- Models, consultas e migrações → `modelos-django`
+- Formulários → `formularios-django`
+- Páginas → `templates-django` e `padroes-htmx`
+- Tarefas agendadas ou em segundo plano → `tarefas-segundo-plano`
+- Testes → `testes-pytest-django`
+- Erros e falhas → `depuracao-sistematica`
+- Explorar o projeto → `django-extensions`
+- Começar uma tarefa → `preparar-tarefa`; resolver uma issue → `tarefa`
+- Revisão e entrega → `qualidade-codigo`, `revisar-pr`, `resumo-pr`, `finalizar-worktree`
+- Documentação → `sincronizar-docs`; skill nova → `criador-de-skills`
+
+## Comandos
+
+```powershell
+uv sync                              # Instala as dependências
+uv run manage.py runserver           # Liga o servidor
+uv run manage.py makemigrations      # Cria migrações
+uv run manage.py migrate             # Aplica migrações
+uv run pytest                        # Roda os testes
+uv run pytest -x --lf                # Só os que falharam, parando no primeiro erro
+uv run ruff check .                  # Procura problemas
+uv run ruff format .                 # Formata
+uv run pyright                       # Confere os tipos
+uv add <pacote>                      # Adiciona dependência
+uv add --dev <pacote>                # Adiciona dependência de desenvolvimento
+```
