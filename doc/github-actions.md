@@ -22,6 +22,9 @@ Os horários são de Brasília. As rotinas entregam o resultado em um PR, e nada
 
 Para desligar, apague a variável ou mude o valor.
 
+A `SECRET_KEY` do Django não precisa de secret. As rotinas que rodam testes geram uma chave aleatória a
+cada execução, oculta nos logs, porque o `settings.py` não inicia sem ela.
+
 Se preferir usar a sua assinatura do Claude em vez da chave, gere um token com `claude setup-token`,
 salve como `CLAUDE_CODE_OAUTH_TOKEN` e troque, nos arquivos, a linha `anthropic_api_key` por:
 
@@ -39,5 +42,6 @@ Para gastar menos, reduza o `--max-turns` ou troque o `--model` no arquivo.
 
 ## Situação
 
-Estas automações ainda não rodaram no GitHub, porque o projeto não está lá. Ao ativar, teste primeiro com
-um PR pequeno. As rotinas podem ser disparadas à mão na aba **Actions**, em **Run workflow**.
+O projeto já está no GitHub, mas estas automações ainda não rodaram, porque seguem desligadas. Ao
+ativar, teste primeiro com um PR pequeno. As rotinas podem ser disparadas à mão na aba **Actions**,
+em **Run workflow**.
