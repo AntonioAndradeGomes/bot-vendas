@@ -1,45 +1,49 @@
 # Primeiros passos
 
-Os comandos são para o PowerShell, na pasta do projeto.
+Os comandos são para o PowerShell. O código está em
+[github.com/AntonioAndradeGomes/bot-vendas](https://github.com/AntonioAndradeGomes/bot-vendas).
 
-## 1. Instalar o que falta
+## 1. Preparar a máquina
+
+Instale o [uv](https://docs.astral.sh/uv/) e o Git. O Docker só será necessário quando o WAHA for
+configurado. Depois, baixe o projeto e instale as dependências:
 
 ```powershell
+git clone https://github.com/AntonioAndradeGomes/bot-vendas.git
+cd bot-vendas
 uv sync
 ```
 
-As skills de testes e de exploração usam pacotes que ainda não estão no projeto. Instale quando for
-escrever os primeiros models:
-
-```powershell
-uv add --dev factory-boy pytest-mock django-extensions django-stubs
-```
+O `uv sync` instala o Python da versão certa e todos os pacotes, inclusive os de desenvolvimento:
 
 | Pacote | Para que serve |
 |---|---|
-| `factory-boy` | Criar dados de teste |
-| `pytest-mock` | Simular WAHA, pagamento e CEP |
-| `django-extensions` | Listar rotas e models. Exige um ajuste no `settings.py`, descrito na skill |
+| `django` | O framework do site e do painel |
+| `python-dotenv` | Lê os segredos do `.env` |
+| `pytest`, `pytest-django` | Rodam os testes |
+| `factory-boy` | Cria dados de teste |
+| `pytest-mock` | Simula WAHA, pagamento e CEP |
+| `django-extensions` | Lista rotas e models. Só é carregado com `DEBUG` ligado |
 | `django-stubs` | Faz o Pyright entender os models do Django |
+| `ruff`, `pyright` | Lint, formato e tipos |
 
-## 2. Fazer o primeiro commit
+## 2. Criar o `.env`
 
-O hook que protege a `main` só começa a valer depois do primeiro commit.
+A `SECRET_KEY` fica no `.env`, que não vai para o Git. Sem ela, o Django não inicia. Copie o modelo e
+gere uma chave:
 
 ```powershell
-# Troca o nome da branch de master para main
-git branch -m main
-
-# Mostra o que vai entrar. Não pode aparecer .env, .venv nem db.sqlite3
-git add .
-git status
-
-git commit -m "chore: cria o projeto Django e a configuração do Claude"
+Copy-Item .env.example .env
+uv run python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-**Segredos:** a `SECRET_KEY` fica no `.env`, lido pelo `python-dotenv`. Em uma cópia nova do projeto,
-copie o `.env.example` para `.env` e gere uma chave com o comando escrito nele. Sem a chave, o Django
-não inicia.
+Abra o `.env` e cole a chave depois de `SECRET_KEY=`. Use uma chave diferente em cada máquina e outra
+em produção. Depois, confira se está tudo certo e crie o banco local:
+
+```powershell
+uv run manage.py check
+uv run manage.py migrate
+```
 
 ## 3. Abrir o Claude Code
 
@@ -59,19 +63,25 @@ conferir se tudo carregou:
 
 ## 4. Rotina de trabalho
 
-1. **Crie a branch**: `git switch -c feat/cadastro-de-produtos`. Se esquecer, o hook bloqueia a edição e
-   o Claude cria uma.
+A `main` só recebe código por pull request. Um hook bloqueia edições direto nela.
+
+1. **Atualize e crie a branch**: `git switch main`, `git pull` e
+   `git switch -c feat/cadastro-de-produtos`. Se esquecer, o hook bloqueia a edição e o Claude cria uma.
 2. **Prepare**, se a tarefa for grande: `/preparar-tarefa cadastro de produtos no painel`.
 3. **Implemente**: descreva o que quer. As skills entram conforme o assunto.
 4. **Revise**: "use o revisor-de-codigo nas mudanças".
-5. **Entregue**: peça o commit. Com o GitHub configurado, `/resumo-pr` escreve a descrição do PR.
+5. **Entregue**: peça o commit e o pull request. O `/resumo-pr` escreve a descrição do PR.
+6. **Junte**: faça o merge no GitHub e volte ao passo 1.
+
+As automações do GitHub Actions vêm desligadas. Para ligar, veja [github-actions.md](github-actions.md).
 
 ## Quando algo não funciona
 
 | Problema | O que fazer |
 |---|---|
 | `uv` não é reconhecido | Feche e abra o terminal depois de instalar o uv |
+| `KeyError: 'SECRET_KEY'` | Falta o `.env` ou a chave nele. Refaça o passo 2 |
 | O hook não roda | Confirme que confiou na pasta e veja `/hooks` |
-| Erros de tipo estranhos nos models | Instale o `django-stubs` |
+| Erros de tipo estranhos nos models | Rode `uv sync` para instalar o `django-stubs` |
 | `TemplateDoesNotExist` | Adicione `BASE_DIR / "templates"` em `TEMPLATES[0]["DIRS"]`, no `settings.py` |
 | `Edição bloqueada: esta é a branch principal` | Crie uma branch |

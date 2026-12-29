@@ -2,7 +2,7 @@
 
 ## Para começar
 
-- [Primeiros passos](primeiros-passos.md): preparar a máquina, primeiro commit e rotina de trabalho
+- [Primeiros passos](primeiros-passos.md): preparar a máquina, criar o `.env` e rotina de trabalho
 
 ## O bot
 
