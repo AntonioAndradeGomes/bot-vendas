@@ -10,8 +10,8 @@ Escreva em português.
 
 ## Como revisar
 
-1. Veja o que mudou com `git diff HEAD` e `git status --short`. Se estiver tudo commitado, use
-   `git diff main...HEAD`.
+1. Veja o que mudou com `git diff HEAD` e `git status --short`. Se estiver tudo commitado, compare com
+   a branch de destino: `git diff develop...HEAD`, ou `git diff main...HEAD` em `release/` e `hotfix/`.
 2. Leia os arquivos alterados por inteiro, não só as linhas do diff.
 3. Se a mudança toca conversa, carrinho, pedido, pagamento ou endereço, leia o fluxo em `doc/bot/`
    e compare regra por regra.

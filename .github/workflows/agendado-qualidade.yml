@@ -58,8 +58,9 @@ jobs:
             - Dúvida sobre regra do bot vira item no PR, não correção.
             - Rode `uv run ruff check .`, `uv run pyright` e `uv run pytest`. Se uma correção fizer um
               teste falhar, desfaça.
-            - Se corrigiu algo, crie a branch fix/qualidade-${{ github.run_id }}, faça o commit, envie
-              e abra um PR em português com `gh pr create`.
+            - Se corrigiu algo, crie a branch bugfix/qualidade-${{ github.run_id }} a partir da
+              develop, faça o commit, envie e abra um PR em português com
+              `gh pr create --base develop`. Sem Co-Authored-By nem rodapé do Claude Code.
             - Se não há o que corrigir, não abra PR.
           claude_args: |
             --model sonnet

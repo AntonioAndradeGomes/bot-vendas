@@ -2,7 +2,7 @@
 
 ## CI
 
-O `ci.yml` roda em cada pull request e em cada envio à `main`. Ele confere o lint e o formato com o
+O `ci.yml` roda em cada pull request e em cada envio à `main` ou à `develop`. Ele confere o lint e o formato com o
 Ruff, os tipos com o Pyright, o `manage.py check` e os testes. Não usa o Claude nem gasta créditos, por
 isso já vem ligado. Enquanto o projeto não tiver testes, o passo do pytest só deixa um aviso.
 
@@ -17,7 +17,8 @@ Quatro automações usam o Claude dentro do GitHub. **Todas vêm desligadas**, p
 | `agendado-qualidade.yml` | Domingo, 8h | Revisa um módulo sorteado | `CLAUDE_ROTINAS` |
 | `agendado-dependencias.yml` | Dias 1º e 15, 10h | Atualiza pacotes e procura falhas de segurança | `CLAUDE_ROTINAS` |
 
-Os horários são de Brasília. As rotinas entregam o resultado em um PR, e nada entra na `main` sem você.
+Os horários são de Brasília. As rotinas partem da `develop`, a branch padrão, e entregam o resultado em
+um PR para ela, em branches `feature/` ou `bugfix/`. Nada entra sem você.
 
 ### Ativar
 

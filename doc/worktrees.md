@@ -10,7 +10,8 @@ claude --worktree carrinho
 ```
 
 O Claude cria a pasta `.claude/worktrees/carrinho`, na branch `worktree-carrinho`, e trabalha lá. Sua
-pasta principal não muda.
+pasta principal não muda. Antes de abrir o pull request, a branch é renomeada para o padrão do
+[Git Flow](git-flow.md), como `feature/carrinho`.
 
 A pasta nova não traz o que o Git ignora:
 
@@ -22,12 +23,12 @@ Para ligar dois servidores juntos, use outra porta: `uv run manage.py runserver 
 
 ## Terminar
 
-Diga "terminamos, faz o commit e junta na main". A skill `finalizar-worktree` roda os testes, faz o
-commit e junta. Se a conversa começou com `--worktree`, o Claude Code não deixa mexer na pasta principal,
-e a skill passa os comandos para você rodar.
+Diga "terminamos, faz o commit e junta na develop". A skill `finalizar-worktree` roda os testes,
+renomeia a branch, faz o commit, envia ao GitHub e abre o pull request para a `develop`. Nada é juntado
+no seu computador: o merge é feito no GitHub, depois do CI.
 
 Ao sair, o Claude Code pergunta se você quer manter ou remover a worktree. **Remover apaga também o que
-não foi juntado.**
+não foi enviado.** Mantenha a worktree até o merge do PR, para poder corrigir o que a revisão pedir.
 
 ```powershell
 git worktree list                              # Ver todas

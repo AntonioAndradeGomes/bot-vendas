@@ -39,7 +39,7 @@ digite `/nome-da-skill`.
 | `revisar-pr` | `/revisar-pr 34` |
 | `resumo-pr` | `/resumo-pr` |
 | `sincronizar-docs` | `/sincronizar-docs` |
-| `finalizar-worktree` | "terminamos, faz o commit e junta na main" |
+| `finalizar-worktree` | "terminamos, faz o commit e junta na develop" |
 | `criador-de-skills` | "crie uma skill para o cálculo de frete" |
 
 `tarefa`, `revisar-pr` e a abertura de PRs precisam do [GitHub CLI](https://cli.github.com/) conectado

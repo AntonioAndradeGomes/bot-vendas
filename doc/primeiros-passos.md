@@ -14,6 +14,8 @@ cd bot-vendas
 uv sync
 ```
 
+O clone já abre na `develop`, a branch de desenvolvimento. A `main` guarda só as versões lançadas.
+
 O `uv sync` instala o Python da versão certa e todos os pacotes, inclusive os de desenvolvimento:
 
 | Pacote | Para que serve |
@@ -63,15 +65,20 @@ conferir se tudo carregou:
 
 ## 4. Rotina de trabalho
 
-A `main` só recebe código por pull request. Um hook bloqueia edições direto nela.
+O projeto segue o [Git Flow](git-flow.md). A `main` e a `develop` só recebem código por pull request, e
+um hook bloqueia edições direto nelas.
 
-1. **Atualize e crie a branch**: `git switch main`, `git pull` e
-   `git switch -c feat/cadastro-de-produtos`. Se esquecer, o hook bloqueia a edição e o Claude cria uma.
+1. **Atualize e crie a branch**: `git switch develop`, `git pull` e
+   `git switch -c feature/cadastro-de-produtos`. Para corrigir um erro ainda não lançado, use `bugfix/`.
+   Se esquecer, o hook bloqueia a edição e o Claude cria uma.
 2. **Prepare**, se a tarefa for grande: `/preparar-tarefa cadastro de produtos no painel`.
 3. **Implemente**: descreva o que quer. As skills entram conforme o assunto.
 4. **Revise**: "use o revisor-de-codigo nas mudanças".
-5. **Entregue**: peça o commit e o pull request. O `/resumo-pr` escreve a descrição do PR.
-6. **Junte**: faça o merge no GitHub e volte ao passo 1.
+5. **Entregue**: peça o commit e o pull request para a `develop`. O `/resumo-pr` escreve a descrição.
+6. **Junte**: espere o CI passar, faça o merge no GitHub e volte ao passo 1.
+
+Para lançar uma versão na `main` ou corrigir algo urgente em produção, siga as seções de release e
+hotfix do [Git Flow](git-flow.md).
 
 As automações do GitHub Actions vêm desligadas. Para ligar, veja [github-actions.md](github-actions.md).
 
@@ -84,4 +91,4 @@ As automações do GitHub Actions vêm desligadas. Para ligar, veja [github-acti
 | O hook não roda | Confirme que confiou na pasta e veja `/hooks` |
 | Erros de tipo estranhos nos models | Rode `uv sync` para instalar o `django-stubs` |
 | `TemplateDoesNotExist` | Adicione `BASE_DIR / "templates"` em `TEMPLATES[0]["DIRS"]`, no `settings.py` |
-| `Edição bloqueada: esta é a branch principal` | Crie uma branch |
+| `Edição bloqueada: a main e a develop só recebem código por pull request` | Crie uma branch `feature/` a partir da `develop` |

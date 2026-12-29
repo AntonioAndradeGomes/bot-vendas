@@ -8,7 +8,7 @@ para a conversa principal.
 | Agent | O que faz | Como chamar |
 |---|---|---|
 | `revisor-de-codigo` | Revisa as mudanças contra os padrões e as regras do bot. Só relata, não altera | "use o revisor-de-codigo nas mudanças" |
-| `fluxo-git` | Cria branches, commits e PRs no padrão do projeto | "use o fluxo-git para fazer o commit" |
+| `fluxo-git` | Cria branches, commits, PRs, releases e hotfixes no Git Flow do projeto | "use o fluxo-git para fazer o commit" |
 
 O revisor usa o modelo Opus, mais caro e mais cuidadoso. O `fluxo-git` usa o Sonnet. Para mudar, edite a
 linha `model` do arquivo (`opus`, `sonnet`, `haiku` ou `inherit`, que usa o modelo da conversa).

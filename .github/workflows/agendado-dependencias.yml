@@ -60,8 +60,9 @@ jobs:
             - Atualize um pacote por vez com `uv lock --upgrade-package <pacote>` e `uv sync`.
             - Rode `uv run pytest` e `uv run manage.py check`. Se falhar, desfaça aquele pacote.
             - Versão principal nova (de 6 para 7, por exemplo): só relate no PR, não atualize.
-            - Se atualizou algo, crie a branch chore/dependencias-${{ github.run_id }}, faça o commit,
-              envie e abra um PR em português com `gh pr create`, listando a versão antiga e a nova.
+            - Se atualizou algo, crie a branch feature/dependencias-${{ github.run_id }} a partir da
+              develop, faça o commit, envie e abra um PR em português com `gh pr create --base develop`,
+              listando a versão antiga e a nova. Sem Co-Authored-By nem rodapé do Claude Code.
             - Se nada pôde ser atualizado, não abra PR.
           claude_args: |
             --model sonnet
