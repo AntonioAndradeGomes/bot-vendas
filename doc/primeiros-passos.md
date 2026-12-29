@@ -45,7 +45,12 @@ em produção. Depois, confira se está tudo certo e crie o banco local:
 ```powershell
 uv run manage.py check
 uv run manage.py migrate
+uv run manage.py createsuperuser
 ```
+
+O último comando cria o seu acesso ao painel. Com o servidor ligado (`uv run manage.py runserver`), o
+painel fica em http://127.0.0.1:8000/admin/, em português. Lá a loja cadastra as categorias e os
+produtos.
 
 ## 3. Abrir o Claude Code
 

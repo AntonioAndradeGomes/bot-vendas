@@ -42,8 +42,9 @@ As que mais causam erro:
 
 ## Estilo de código
 
-- Nomes do domínio em português (`Pedido`, `carrinho_vazio`); termos técnicos ficam em inglês
-  (`view`, `queryset`). Identificadores sem acento.
+- Código em inglês: apps, models, campos, funções, variáveis e nomes de testes (`apps/products`,
+  `Product`, `cart_is_empty`). Fica em português o que a pessoa lê: `verbose_name` e `help_text` do
+  painel, mensagens, textos para o cliente, comentários e documentação.
 - Tipos obrigatórios em funções. Evite `Any`; prefira o tipo certo ou `object`.
 - Retorne cedo em vez de aninhar condicionais. Prefira composição a herança.
 - Dinheiro é sempre `Decimal`, nunca `float`.
