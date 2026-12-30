@@ -175,7 +175,7 @@ JAZZMIN_SETTINGS = {
     # Todo app e model novo no painel precisa de um ícone: https://fontawesome.com/search?ic=free
     "icons": {
         "products": "fas fa-store",
-        "products.Product": "fas fa-spray-can-sparkles",
+        "products.Product": "fas fa-bag-shopping",
         "products.Category": "fas fa-layer-group",
         "products.Brand": "fas fa-tag",
         "auth": "fas fa-shield-halved",

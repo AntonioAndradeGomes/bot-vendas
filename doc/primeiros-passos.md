@@ -21,7 +21,7 @@ O `uv sync` instala o Python da versão certa e todos os pacotes, inclusive os d
 | Pacote | Para que serve |
 |---|---|
 | `django` | O framework do site e do painel |
-| `django-jazzmin` | O visual do painel. As cores e os ícones ficam no fim do `config/settings.py` |
+| `django-jazzmin` | O visual do painel. Veja [Painel administrativo](painel.md) |
 | `python-dotenv` | Lê os segredos do `.env` |
 | `pytest`, `pytest-django` | Rodam os testes |
 | `factory-boy` | Cria dados de teste |

@@ -5,6 +5,10 @@
 - [Primeiros passos](primeiros-passos.md): preparar a máquina, criar o `.env` e rotina de trabalho
 - [Git Flow](git-flow.md): branches, pull requests, releases e hotfixes
 
+## O painel
+
+- [Painel administrativo](painel.md): o que foi feito com o Jazzmin, ícones, cores e traduções
+
 ## O bot
 
 - [Visão geral](bot/README.md): o que o bot faz e as regras que valem em todos os fluxos
