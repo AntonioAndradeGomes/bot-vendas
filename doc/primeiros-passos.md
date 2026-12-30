@@ -50,8 +50,8 @@ uv run manage.py createsuperuser
 ```
 
 O último comando cria o seu acesso ao painel. Com o servidor ligado (`uv run manage.py runserver`), o
-painel fica em http://127.0.0.1:8000/admin/, em português. Lá a loja cadastra as categorias e os
-produtos.
+painel fica em http://127.0.0.1:8000/admin/, em português. Lá a loja cadastra os
+produtos, as categorias e as marcas.
 
 ## 3. Abrir o Claude Code
 

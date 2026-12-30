@@ -9,6 +9,7 @@ Responda, comente e documente em português do Brasil.
 
 - **Linguagem**: Python 3.13, com `uv`
 - **Framework**: Django 6.1, com o painel administrativo para produtos e pedidos
+- **Painel**: Jazzmin, com ícones, cores e textos descritos em `doc/painel.md`
 - **Banco**: SQLite agora; Postgres antes de ir para produção
 - **Catálogo**: templates do Django com HTMX (HTMX ainda não instalado)
 - **WhatsApp**: WAHA em Docker, com menus numerados (ainda não configurado)
@@ -21,13 +22,15 @@ Responda, comente e documente em português do Brasil.
 - `config/`: configurações e rotas principais
 - `apps/`: um módulo Django por assunto (ex.: `apps/pedidos/`)
 - `templates/`: páginas; parciais do HTMX começam com `_`
+- `static/`: CSS, JavaScript e imagens do projeto; os do painel ficam em `static/painel/`
+- `locale/`: traduções do que o Django e o Jazzmin deixam em inglês
 - `tests/`: testes, espelhando `apps/`
 - `doc/`: documentação. As regras do negócio ficam em `doc/bot/`
 - `.claude/`: skills, agents, commands e hooks
 
 ## Regras do bot
 
-Antes de mexer em conversa, carrinho, pedido, pagamento ou endereço, leia o arquivo do fluxo em
+Antes de mexer em produto, conversa, carrinho, pedido, pagamento ou endereço, leia o arquivo do fluxo em
 `doc/bot/`. As regras de lá foram validadas com o dono do projeto: não mude nem complete uma regra
 por conta própria. Se faltar uma definição, pergunte.
 
@@ -38,6 +41,8 @@ As que mais causam erro:
 - O envio de mensagens passa por uma camada própria. Nenhuma regra de negócio chama o WAHA direto.
 - O pedido nasce em "Confirmar pedido", como `aguardando_pagamento`.
 - Pix não pago em 30 minutos cancela o pedido e mantém o carrinho.
+- Produto tem nenhuma, uma ou várias categorias, e no máximo uma marca, opcional. Apagar categoria ou
+  marca só apaga produtos se a pessoa escolher.
 - Frete, área de entrega e editar ou excluir endereço estão fora do MVP.
 
 ## Estilo de código
@@ -119,6 +124,7 @@ uv sync                              # Instala as dependências
 uv run manage.py runserver           # Liga o servidor
 uv run manage.py makemigrations      # Cria migrações
 uv run manage.py migrate             # Aplica migrações
+uv run manage.py gerar_diagramas     # Atualiza o diagrama do banco em doc/diagramas/
 uv run pytest                        # Roda os testes
 uv run pytest -x --lf                # Só os que falharam, parando no primeiro erro
 uv run ruff check .                  # Procura problemas

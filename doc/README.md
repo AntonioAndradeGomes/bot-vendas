@@ -9,10 +9,17 @@
 
 - [Painel administrativo](painel.md): o que foi feito com o Jazzmin, ícones, cores e traduções
 
+## O banco de dados
+
+- [Diagrama do banco](diagramas/banco-de-dados.excalidraw): classes, ER e tabelas em um só arquivo.
+  Abra no [Excalidraw](https://excalidraw.com). É gerado por `uv run manage.py gerar_diagramas`; não
+  edite à mão
+
 ## O bot
 
 - [Visão geral](bot/README.md): o que o bot faz e as regras que valem em todos os fluxos
 - [Fluxo de pedido](bot/fluxo-pedido.md): menu, catálogo, carrinho e pagamento
+- [Catálogo](bot/catalogo.md): produtos, categorias, marcas, filtro e o que acontece ao apagar
 - [Fluxo de status](bot/fluxo-status.md): consulta e página do pedido
 - [Fluxo de novo endereço](bot/fluxo-endereco.md): cadastro pelo CEP
 - [Decisões](bot/decisoes.md): o que está decidido, em aberto e fora do MVP

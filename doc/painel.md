@@ -14,7 +14,10 @@ http://127.0.0.1:8000/admin/.
 | `templates/admin/base_site.html` | Tira o rodapé do Jazzmin |
 | `templates/admin/index.html` | Tira o caminho da página inicial, que repetia o título |
 | `locale/pt_BR/LC_MESSAGES/django.po` | Textos que o Jazzmin e o Django deixam em inglês |
-| `apps/products/admin.py` | Miniatura, preço em reais e imagem atual |
+| `templates/admin/products/` | Páginas de apagar categoria e marca, com a escolha sobre os produtos |
+| `static/painel/marcar-todos.js` | O "Marcar todos" da página de apagar categoria |
+| `apps/products/filters.py` e `templates/admin/multiple_filter.html` | Filtro com várias opções |
+| `apps/products/admin.py` | Miniatura, preço em reais, imagem atual e exclusão de categoria e marca |
 | `tests/test_admin_theme.py` | Testes do tema |
 
 O `"jazzmin"` vem antes do `"django.contrib.admin"` no `INSTALLED_APPS`. Sem essa ordem, o Django usa os
@@ -29,10 +32,43 @@ templates originais e o tema não aparece.
 - **Página inicial**: quantidade de produtos, categorias e marcas.
 - **Busca**: o campo do topo procura produtos. Ele some em telas pequenas; na lista de produtos há outro.
 - **Formulários**: tudo em uma página, sem abas, com os botões de salvar sempre visíveis.
+- **Filtro de produtos**: aceita várias categorias e várias marcas. Com Cozinha e Banheiro marcadas, entra
+  o produto que está em qualquer uma; com uma marca junto, só os dessa marca. "Sem categoria" e "Sem
+  marca" também podem ser marcadas.
 - **Filtros**: sem o botão "Mostrar contagem", desligado em `config/urls.py` para todas as listas.
 - **Lista de produtos**: miniatura da foto, ou um ícone quando não há foto, e preço como `R$ 1.234,50`.
 - **Categoria e marca**: a página de cada uma lista os seus produtos, só para consulta. O nome abre o
   produto para editar.
+- **Criado por**: a página do produto, da categoria e da marca mostra quem criou. O dado vem do histórico
+  do Django (`LogEntry`); para usar em outro cadastro, herde de `CreatedByAdmin`, em
+  `apps/products/admin.py`.
+
+## Apagar uma categoria ou uma marca
+
+As regras completas estão em [Catálogo](bot/catalogo.md).
+
+### Categoria
+
+Um produto pode estar em várias categorias ou em nenhuma. Por isso, ao apagar uma categoria, o painel
+lista os produtos dela e a pessoa marca quais quer apagar junto.
+
+- Nenhum produto começa marcado: quem só confirma apaga apenas a categoria.
+- O produto marcado é apagado de vez, mesmo que também esteja em outra categoria. A coluna "Categorias
+  do produto" mostra onde mais ele está.
+
+### Marca
+
+Cada produto tem no máximo uma marca, então a escolha é uma só, para todos: manter os produtos no
+cadastro, sem marca (já vem marcado), ou apagar todos de vez.
+
+### Nos dois casos
+
+- Funciona igual ao apagar um item ou vários de uma vez, pela lista.
+- Quem não tem permissão para apagar produtos não vê a escolha, e os produtos continuam cadastrados.
+- Os produtos apagados ficam registrados no histórico do painel.
+- A regra fica em `delete_with_products()`, de `Category.objects` e `Brand.objects`, em
+  `apps/products/models.py`. Um `delete()` comum no código nunca apaga produtos.
+- As páginas saem do `ProductGroupAdmin`, em `apps/products/admin.py`.
 
 ## Ícones
 
@@ -58,6 +94,8 @@ templates originais e o tema não aparece.
    (contagem na página inicial).
 
 Para mostrar uma imagem na lista, siga o `render_thumbnail`, em `apps/products/admin.py`.
+
+Para um filtro com várias opções, use `("campo", MultipleRelatedFilter)` no `list_filter`.
 
 ### Mudar cores ou logo
 

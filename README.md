@@ -3,8 +3,8 @@
 Bot de WhatsApp com catálogo web para uma loja de produtos de limpeza. O cliente faz o pedido pela
 conversa, escolhe os produtos no site, paga e recebe os avisos de status no próprio WhatsApp.
 
-> **Situação:** MVP no início. Os fluxos estão validados e o projeto Django foi criado. Os módulos do
-> bot, do catálogo e dos pedidos ainda não existem.
+> **Situação:** MVP no início. Os fluxos estão validados, e o painel já cadastra produtos,
+> categorias e marcas. O bot, as páginas do catálogo e os pedidos ainda não existem.
 
 ## Tecnologias
 
