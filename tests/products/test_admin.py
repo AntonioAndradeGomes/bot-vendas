@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 from django.conf import settings
 from django.urls import reverse
@@ -93,3 +95,23 @@ def test_brand_add_form_has_image_field(admin_client):
 
     assert response.status_code == 200
     assert 'type="file"' in response.content.decode()
+
+
+def test_product_changelist_shows_price_in_reais(admin_client):
+    ProductFactory(price=Decimal("1234.50"))
+
+    response = admin_client.get(reverse("admin:products_product_changelist"))
+
+    assert "R$ 1.234,50" in response.content.decode()
+
+
+def test_product_changelist_shows_thumbnail_only_when_there_is_an_image(admin_client):
+    ProductFactory(name="Com foto", image="products/foto.png")
+    ProductFactory(name="Sem foto")
+
+    response = admin_client.get(reverse("admin:products_product_changelist"))
+
+    content = response.content.decode()
+    assert content.count('class="admin-thumb"') == 1
+    assert "/media/products/foto.png" in content
+    assert content.count('class="admin-thumb admin-thumb-empty"') == 1

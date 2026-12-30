@@ -17,6 +17,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "django" },
+    { name = "django-jazzmin" },
     { name = "pillow" },
     { name = "python-dotenv" },
 ]
@@ -36,6 +37,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=6.1.4" },
+    { name = "django-jazzmin", specifier = ">=4.4.0" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "python-dotenv", specifier = ">=1.2.5" },
 ]
@@ -85,6 +87,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/6d/b3/ed0f54ed706ec0b54fd251cc0364a249c6cd6c6ec97f04dc34be5e929eac/django_extensions-4.1.tar.gz", hash = "sha256:7b70a4d28e9b840f44694e3f7feb54f55d495f8b3fa6c5c0e5e12bcb2aa3cdeb", size = 283078, upload-time = "2025-04-11T01:15:39.617Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/64/96/d967ca440d6a8e3861120f51985d8e5aec79b9a8bdda16041206adfe7adc/django_extensions-4.1-py3-none-any.whl", hash = "sha256:0699a7af28f2523bf8db309a80278519362cd4b6e1fd0a8cd4bf063e1e023336", size = 232980, upload-time = "2025-04-11T01:15:37.701Z" },
+]
+
+[[package]]
+name = "django-jazzmin"
+version = "4.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7e/f7/a9aeaf440b688f9a3be8d7726525c3aacaadcbd873deb0d6c28343ecdc8f/django_jazzmin-4.4.0.tar.gz", hash = "sha256:1a62dece2298c4c843fddc6df9aeae808ce611d3a1fe3852a6121fe46d107144", size = 3688152, upload-time = "2026-12-15T11:52:05.585Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/89/0c/f867c13fe0e9e4f7784711bd4f526c04bef1c52a3144df6921551b5fe38c/django_jazzmin-4.4.0-py3-none-any.whl", hash = "sha256:3f31d2fcd403699303ef074e0c2926850005904c0cc78bb170af88f3580ec629", size = 3766150, upload-time = "2026-12-15T11:52:03.547Z" },
 ]
 
 [[package]]

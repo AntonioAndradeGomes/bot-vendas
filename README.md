@@ -11,7 +11,7 @@ conversa, escolhe os produtos no site, paga e recebe os avisos de status no pró
 | Parte | Escolha | Situação |
 |---|---|---|
 | Linguagem | Python 3.13 com [uv](https://docs.astral.sh/uv/) | Em uso |
-| Site e painel | Django 6.1 | Em uso |
+| Site e painel | Django 6.1, com [Jazzmin](https://django-jazzmin.readthedocs.io/) no painel | Em uso |
 | Banco | SQLite no início, Postgres depois | SQLite em uso |
 | Carrinho dinâmico | HTMX | A instalar |
 | WhatsApp | [WAHA](https://waha.devlike.pro/), em Docker | A configurar |

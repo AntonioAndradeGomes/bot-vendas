@@ -39,6 +39,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    # O tema do painel precisa vir antes do admin para trocar os templates dele
+    "jazzmin",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -67,7 +69,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -124,11 +126,15 @@ USE_I18N = True
 
 USE_TZ = True
 
+# Textos que o tema do painel deixa em inglês
+LOCALE_PATHS = [BASE_DIR / "locale"]
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Arquivos enviados pelo painel, como as imagens dos produtos. A pasta não vai para o Git.
 MEDIA_URL = "media/"
@@ -141,5 +147,58 @@ MEDIA_ROOT = BASE_DIR / "media"
 MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    },
+}
+
+
+# Painel administrativo (Jazzmin)
+# https://django-jazzmin.readthedocs.io/configuration/
+
+# Sem nome de loja de propósito: o painel pode vir a atender várias lojas.
+JAZZMIN_SETTINGS = {
+    "site_title": "Administração",
+    "site_header": "Administração",
+    "site_brand": "Administração",
+    "site_logo": "painel/logo.svg",
+    "site_logo_classes": "",
+    "site_icon": "painel/icone.png",
+    "welcome_sign": "Entre para continuar",
+    "search_model": "products.Product",
+    "dashboard_counts": ["products.Product", "products.Category", "products.Brand"],
+    "order_with_respect_to": [
+        "products",
+        "products.Product",
+        "products.Category",
+        "products.Brand",
+        "auth",
+    ],
+    # Todo app e model novo no painel precisa de um ícone: https://fontawesome.com/search?ic=free
+    "icons": {
+        "products": "fas fa-store",
+        "products.Product": "fas fa-spray-can-sparkles",
+        "products.Category": "fas fa-layer-group",
+        "products.Brand": "fas fa-tag",
+        "auth": "fas fa-shield-halved",
+        "auth.User": "fas fa-user",
+        "auth.Group": "fas fa-users",
+    },
+    "changeform_format": "single",
+    "custom_css": "painel/painel.css",
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "primary": "#0f766e",
+    "navbar_fixed": True,
+    "actions_sticky_top": True,
+    "border_radius": "large",
+    # Segue o modo claro ou escuro do aparelho
+    "default_theme_mode": "auto",
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-outline-secondary",
+        "info": "btn-outline-secondary",
+        "warning": "btn-warning",
+        "danger": "btn-outline-danger",
+        "success": "btn-primary",
     },
 }

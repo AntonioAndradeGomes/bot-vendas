@@ -1,0 +1,26 @@
+# Textos do painel que o Jazzmin e o Django deixam em inglês.
+# Depois de mudar, gere o .mo: uvx --from babel pybabel compile -d locale -D django
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Dashboard"
+msgstr "Início"
+
+msgid "- Select an option -"
+msgstr "- Escolha uma opção -"
+
+msgid "Main navigation"
+msgstr "Navegação principal"
+
+msgid "Date hierarchy"
+msgstr "Navegação por data"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Próxima"
