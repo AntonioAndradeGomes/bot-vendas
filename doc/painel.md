@@ -29,7 +29,10 @@ templates originais e o tema não aparece.
 - **Página inicial**: quantidade de produtos, categorias e marcas.
 - **Busca**: o campo do topo procura produtos. Ele some em telas pequenas; na lista de produtos há outro.
 - **Formulários**: tudo em uma página, sem abas, com os botões de salvar sempre visíveis.
+- **Filtros**: sem o botão "Mostrar contagem", desligado em `config/urls.py` para todas as listas.
 - **Lista de produtos**: miniatura da foto, ou um ícone quando não há foto, e preço como `R$ 1.234,50`.
+- **Categoria e marca**: a página de cada uma lista os seus produtos, só para consulta. O nome abre o
+  produto para editar.
 
 ## Ícones
 

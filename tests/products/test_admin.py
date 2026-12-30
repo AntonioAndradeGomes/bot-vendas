@@ -4,7 +4,7 @@ import pytest
 from django.conf import settings
 from django.urls import reverse
 
-from tests.factories import BrandFactory, ProductFactory
+from tests.factories import BrandFactory, CategoryFactory, ProductFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -115,3 +115,58 @@ def test_product_changelist_shows_thumbnail_only_when_there_is_an_image(admin_cl
     assert content.count('class="admin-thumb"') == 1
     assert "/media/products/foto.png" in content
     assert content.count('class="admin-thumb admin-thumb-empty"') == 1
+
+
+@pytest.mark.parametrize(
+    ("factory", "field"), [(CategoryFactory, "category"), (BrandFactory, "brand")]
+)
+def test_change_page_lists_only_its_own_products(admin_client, factory, field):
+    owner = factory()
+    product = ProductFactory(name="Detergente neutro", price=Decimal("1234.50"), **{field: owner})
+    ProductFactory(name="Sabão em pó", **{field: factory()})
+
+    response = admin_client.get(reverse(f"admin:products_{field}_change", args=[owner.pk]))
+
+    content = response.content.decode()
+    assert reverse("admin:products_product_change", args=[product.pk]) in content
+    assert "Detergente neutro" in content
+    assert "R$ 1.234,50" in content
+    assert "Sabão em pó" not in content
+
+
+def test_saving_category_keeps_its_products_unchanged(admin_client):
+    product = ProductFactory(name="Detergente neutro")
+
+    response = admin_client.post(
+        reverse("admin:products_category_change", args=[product.category.pk]),
+        {
+            "name": "Cozinha",
+            "products-TOTAL_FORMS": "1",
+            "products-INITIAL_FORMS": "1",
+            "products-0-id": product.pk,
+            "products-0-name": "Nome trocado",
+            "products-0-DELETE": "on",
+        },
+    )
+
+    assert response.status_code == 302
+    product.refresh_from_db()
+    assert product.category.name == "Cozinha"
+    assert product.name == "Detergente neutro"
+
+
+@pytest.mark.parametrize("model", ["category", "brand"])
+def test_add_page_has_no_product_list(admin_client, model):
+    response = admin_client.get(reverse(f"admin:products_{model}_add"))
+
+    assert response.status_code == 200
+    assert "products-group" not in response.content.decode()
+
+
+def test_category_page_has_no_n_plus_1(admin_client, django_assert_max_num_queries):
+    category = CategoryFactory()
+    for _ in range(12):
+        ProductFactory(category=category, brand=BrandFactory())
+
+    with django_assert_max_num_queries(10):
+        admin_client.get(reverse("admin:products_category_change", args=[category.pk]))
