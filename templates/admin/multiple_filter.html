@@ -1,0 +1,21 @@
+{# Filtro com várias opções. Usado pelos filtros de apps/panel/filters.py #}
+<div class="dropdown multiple-filter">
+  <button type="button" class="form-select{% if spec.selected_count %} multiple-filter-active{% endif %}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+    {{ title|capfirst }}{% if spec.selected_count %} ({{ spec.selected_count }}){% endif %}
+  </button>
+  <div class="dropdown-menu">
+    <div class="multiple-filter-options">
+      {% for choice in choices %}
+        {% if choice.name %}
+          <label class="dropdown-item">
+            <input type="checkbox" class="form-check-input" form="changelist-search" name="{{ choice.name }}" value="{{ choice.value }}"{% if choice.selected %} checked{% endif %}>
+            {% if spec.lookup_kwarg_isnull and choice.name == spec.lookup_kwarg_isnull %}{{ spec.empty_label }}{% else %}{{ choice.display }}{% endif %}
+          </label>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="px-3 pt-2">
+      <button type="submit" form="changelist-search" class="btn btn-primary btn-sm w-100">Filtrar</button>
+    </div>
+  </div>
+</div>

@@ -4,6 +4,8 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "django>=6.1.4",
+    "django-jazzmin>=4.4.0",
+    "pillow>=13.0.0",
     "python-dotenv>=1.2.5",
 ]
 
@@ -33,7 +35,7 @@ select = ["E", "W", "F", "I", "UP", "B", "DJ", "ANN", "SIM"]
 "tests/**" = ["ANN"]
 
 [tool.pyright]
-include = ["apps", "config", "tests"]
+include = ["apps", "config", "tests", "tools"]
 exclude = ["**/migrations", "**/__pycache__"]
 venvPath = "."
 venv = ".venv"

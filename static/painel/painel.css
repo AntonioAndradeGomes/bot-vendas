@@ -1,0 +1,289 @@
+/* Visual do painel administrativo, por cima do Jazzmin.
+   As cores vêm das variáveis do Bootstrap, para funcionar no modo claro e no escuro. */
+
+:root {
+    --painel-sombra: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 16px rgb(15 23 42 / 5%);
+}
+
+body {
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+[data-bs-theme="light"] body.bg-body-tertiary {
+    background-color: #f4f7f7 !important;
+}
+
+/* No escuro, o verde principal fica apagado como texto */
+[data-bs-theme="dark"] {
+    --bs-link-color: #5eead4;
+    --bs-link-color-rgb: 94, 234, 212;
+    --bs-link-hover-color: #99f6e4;
+    --bs-link-hover-color-rgb: 153, 246, 228;
+}
+
+/* Menu lateral */
+#jazzy-sidebar {
+    background: linear-gradient(180deg, #0b3b3a, #082827) !important;
+    box-shadow: none !important;
+}
+
+#jazzy-sidebar .sidebar-brand {
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+#jazzy-logo .brand-image {
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+#jazzy-logo .brand-text {
+    font-weight: 600 !important;
+}
+
+#jazzy-sidebar .nav-header {
+    padding-top: 1.25rem;
+    color: rgb(255 255 255 / 60%);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+#jazzy-sidebar .nav-link {
+    margin-bottom: .15rem;
+    border-radius: .6rem;
+    color: rgb(255 255 255 / 82%);
+}
+
+#jazzy-sidebar .nav-link:hover {
+    background-color: rgb(255 255 255 / 8%);
+    color: #fff;
+}
+
+#jazzy-sidebar .nav-link.active {
+    background-color: #14b8a6;
+    color: #042f2e;
+    font-weight: 600;
+}
+
+/* Cabeçalho */
+#jazzy-navbar {
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+    box-shadow: none;
+}
+
+.app-content-header h1 {
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+
+/* Cartões */
+.app-main .card,
+.app-main .info-box {
+    border: 1px solid var(--bs-border-color-translucent);
+    box-shadow: var(--painel-sombra);
+}
+
+.app-main .card {
+    overflow: clip;
+}
+
+.app-main .card-header {
+    background-color: transparent;
+}
+
+.app-main .card-title {
+    font-weight: 600;
+}
+
+.app-main .info-box {
+    padding: 1rem;
+    transition: border-color .15s;
+}
+
+.app-main .info-box:hover {
+    border-color: var(--bs-primary);
+}
+
+.app-main .info-box-icon {
+    border-radius: .75rem;
+    box-shadow: none !important;
+}
+
+.app-main .info-box-number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Tabelas */
+#result_list {
+    margin-bottom: 0;
+}
+
+#result_list thead th {
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#result_list td,
+#result_list tbody th {
+    padding-block: .6rem;
+    vertical-align: middle;
+}
+
+#result_list .field-name a {
+    font-weight: 600;
+}
+
+#result_list .field-sku {
+    color: var(--bs-secondary-color);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: .9rem;
+}
+
+#result_list .field-formatted_price {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Filtros com várias opções */
+.multiple-filter .form-select {
+    text-align: start;
+}
+
+.multiple-filter .multiple-filter-active {
+    border-color: var(--bs-primary);
+    font-weight: 600;
+}
+
+.multiple-filter .dropdown-menu {
+    min-width: 14rem;
+}
+
+.multiple-filter-options {
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.multiple-filter .dropdown-item {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    cursor: pointer;
+}
+
+.multiple-filter .form-check-input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Miniaturas de produtos e marcas */
+.admin-thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: .6rem;
+    background-color: #fff;
+    object-fit: contain;
+}
+
+.admin-thumb-empty {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+}
+
+.change-form .admin-thumb {
+    width: 120px;
+    height: 120px;
+    font-size: 1.75rem;
+}
+
+/* Produtos na página da categoria ou da marca */
+.change-form .inline-group .admin-thumb {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+}
+
+.inline-group .table td {
+    vertical-align: middle;
+}
+
+.inline-group .table td p {
+    margin-bottom: 0;
+}
+
+.inline-group .original {
+    display: none;
+}
+
+.inline-group tbody:not(:has(tr))::after {
+    content: "Nenhum produto cadastrado.";
+    display: table-caption;
+    padding: 1rem;
+    color: var(--bs-secondary-color);
+}
+
+/* Login */
+.login-page {
+    background: radial-gradient(circle at 20% 10%, #14b8a6, #0f766e 45%, #082827) !important;
+}
+
+.login-logo img {
+    width: 72px;
+    height: 72px;
+}
+
+.login-box .card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 25%);
+    overflow: hidden;
+}
+
+.login-card-body {
+    padding: 2rem;
+}
+
+.login-box-msg {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.login-box .input-group > .form-control {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.login-box .input-group > .input-group-text {
+    border-start-end-radius: var(--bs-border-radius);
+    border-end-end-radius: var(--bs-border-radius);
+}
+
+/* Ícone de ajuda */
+.help-icon {
+    padding: 0 .25rem;
+    border: 0;
+    background: none;
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: help;
+}
+
+.help-icon:hover,
+.help-icon:focus-visible {
+    color: var(--bs-link-color);
+}
+
+.filter-with-help {
+    display: inline-flex;
+    align-items: center;
+}

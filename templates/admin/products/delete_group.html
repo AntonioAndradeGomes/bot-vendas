@@ -1,0 +1,15 @@
+{% extends "admin/delete_confirmation.html" %}
+{% load static %}
+
+{% block content %}
+  {% if perms_lacking or protected %}
+    {{ block.super }}
+  {% else %}
+    {% include "admin/products/_delete_form.html" %}
+  {% endif %}
+{% endblock %}
+
+{% block extrajs %}
+  {{ block.super }}
+  <script src="{% static "painel/marcar-todos.js" %}"></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{# Categoria: a pessoa escolhe produto por produto #}
+<p>Marque os produtos que você quer apagar junto. Os que ficarem desmarcados continuam cadastrados e apenas saem da categoria.</p>
+<div class="table-responsive">
+  <table class="table align-middle mb-2" id="products-to-delete">
+    <thead>
+      <tr>
+        <th><input type="checkbox" class="form-check-input" id="toggle-products" aria-label="Marcar todos os produtos"></th>
+        <th><label for="toggle-products">Marcar todos</label></th>
+        <th>Marca</th>
+        <th>Código (SKU)</th>
+        <th>Categorias do produto</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+        <tr>
+          <td><input type="checkbox" class="form-check-input" id="product-{{ forloop.counter }}" name="delete_products" value="{{ product.pk|stringformat:"d" }}"></td>
+          <td><label for="product-{{ forloop.counter }}">{{ product }}</label></td>
+          <td>{{ product.brand|default:"-" }}</td>
+          <td>{{ product.sku }}</td>
+          <td>{{ product.category_names }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="mb-0 text-danger">Um produto marcado é apagado de vez, mesmo que também esteja em outra categoria.</p>

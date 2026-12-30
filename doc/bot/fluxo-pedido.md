@@ -26,6 +26,8 @@
 ## No site
 
 **6. O cliente escolhe os produtos, abre o carrinho e toca em "Confirmar pedido".**
+- O catálogo mostra só produtos ativos, com filtro por várias categorias e marcas. Veja
+  [Catálogo](catalogo.md).
 - O pedido é criado como `aguardando_pagamento`.
 - Se ele tinha outro pedido com pagamento pendente, o antigo é cancelado.
 

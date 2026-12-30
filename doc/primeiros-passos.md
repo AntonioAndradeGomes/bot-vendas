@@ -21,6 +21,7 @@ O `uv sync` instala o Python da versão certa e todos os pacotes, inclusive os d
 | Pacote | Para que serve |
 |---|---|
 | `django` | O framework do site e do painel |
+| `django-jazzmin` | O visual do painel. Veja [Painel administrativo](painel.md) |
 | `python-dotenv` | Lê os segredos do `.env` |
 | `pytest`, `pytest-django` | Rodam os testes |
 | `factory-boy` | Cria dados de teste |
@@ -45,7 +46,12 @@ em produção. Depois, confira se está tudo certo e crie o banco local:
 ```powershell
 uv run manage.py check
 uv run manage.py migrate
+uv run manage.py createsuperuser
 ```
+
+O último comando cria o seu acesso ao painel. Com o servidor ligado (`uv run manage.py runserver`), o
+painel fica em http://127.0.0.1:8000/admin/, em português. Lá a loja cadastra os
+produtos, as categorias e as marcas.
 
 ## 3. Abrir o Claude Code
 

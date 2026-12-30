@@ -1,6 +1,6 @@
 ---
 name: fluxos-do-bot
-description: Regras de negócio do bot de vendas, validadas com o dono do projeto. Use antes de implementar ou alterar menus, conversa, carrinho, pedido, pagamento, Pix, status, endereço, CEP ou atendimento humano, e para tirar dúvidas sobre como o bot deve se comportar.
+description: Regras de negócio do bot de vendas, validadas com o dono do projeto. Use antes de implementar ou alterar menus, conversa, produtos, categorias, marcas, catálogo, carrinho, pedido, pagamento, Pix, status, endereço, CEP ou atendimento humano, e para tirar dúvidas sobre como o bot deve se comportar.
 ---
 
 # Fluxos do bot
@@ -10,6 +10,7 @@ As regras completas ficam em `doc/bot/`. Leia o arquivo do assunto antes de escr
 | Assunto | Arquivo |
 |---|---|
 | Menu inicial, pedido, carrinho e pagamento | `doc/bot/fluxo-pedido.md` |
+| Produtos, categorias, marcas, filtro e exclusão | `doc/bot/catalogo.md` |
 | Consulta de status e página do pedido | `doc/bot/fluxo-status.md` |
 | Cadastro de endereço por CEP | `doc/bot/fluxo-endereco.md` |
 | O que está decidido, em aberto e fora do MVP | `doc/bot/decisoes.md` |

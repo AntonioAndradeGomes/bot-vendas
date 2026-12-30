@@ -28,6 +28,7 @@ uma proteção completa, ative também a proteção de branch no GitHub.
 |---|---|
 | `*.py` | `ruff format`, `ruff check` e `pyright` |
 | `test_*.py` | O mesmo e o `pytest` daquele arquivo |
+| `models.py` | O mesmo e `gerar_diagramas`, que atualiza o [diagrama do banco](diagramas/banco-de-dados.excalidraw) |
 | `pyproject.toml` | `uv sync` |
 
 Migrações ficam de fora. Se algo falhar, o Claude recebe as últimas 30 linhas e corrige. Se der certo,

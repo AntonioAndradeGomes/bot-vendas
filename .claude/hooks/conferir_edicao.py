@@ -1,6 +1,7 @@
 """PostToolUse: confere o arquivo que acabou de ser editado e conta ao Claude o que falhou.
 
 - `.py`: formata e analisa com o Ruff, depois confere os tipos com o Pyright.
+- `models.py`: também atualiza o diagrama do banco em `doc/diagramas/`.
 - `test_*.py`: também roda os testes do arquivo.
 - `pyproject.toml`: instala as dependências com `uv sync`.
 
@@ -57,6 +58,15 @@ def conferir(arquivo: Path, raiz: Path) -> list[str]:
     if arquivo.name.startswith("test_"):
         problemas.append(
             modulo("Testes falharam", "pytest", alvo, "-x", "-q", aceitos=(0, SEM_TESTES))
+        )
+    if arquivo.name == "models.py" or arquivo.parent.name == "models":
+        # Com o model quebrado no meio de uma edição, o comando falha e o diagrama anterior fica
+        problemas.append(
+            executar(
+                "Diagrama do banco não foi atualizado (gerar_diagramas)",
+                [sys.executable, "manage.py", "gerar_diagramas"],
+                raiz,
+            )
         )
     return problemas
 
