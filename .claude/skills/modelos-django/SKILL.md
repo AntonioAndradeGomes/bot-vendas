@@ -109,6 +109,18 @@ Quando duas requisições podem mexer no mesmo registro, use `select_for_update(
 3. Para mudar dados, use `makemigrations --empty <app>`, com `apps.get_model()` e a operação inversa.
 4. Não altere migração que já entrou na `develop` ou na `main`. Crie outra.
 
+## Diagrama do banco
+
+`doc/diagramas/banco-de-dados.excalidraw` reúne classes, ER e tabelas, com as do Django. Depois de
+criar, alterar ou apagar um model e rodar as migrações:
+
+1. Rode `uv run manage.py gerar_diagramas`. O hook já roda ao editar um `models.py`, mas não vê
+   mudanças feitas pelo terminal, exclusões nem apps novos no `INSTALLED_APPS`.
+2. Confira se o model aparece nas três áreas.
+3. Inclua o arquivo no mesmo commit do model.
+
+Não edite o arquivo à mão: ele é gerado de novo a cada mudança. Anotações ficam em outro arquivo.
+
 ## Evite
 
 - Conta ou regra dentro da view ou do template.
