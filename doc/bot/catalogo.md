@@ -47,12 +47,13 @@ No painel, "Sem categoria" e "Sem marca" também são opções.
 ## Quem criou
 
 O sistema guarda o usuário que criou cada produto, categoria e marca, com data e hora. O nome aparece em
-"Criado por", na página do item, e o botão "Histórico" mostra também quem alterou.
+"Criado por", na página do item. A página [Histórico](../painel.md#histórico) reúne quem criou, alterou e
+apagou.
 
 - Só vale para o que é criado pelo painel. O que entra por outro caminho, como um script, aparece como
   "Não registrado".
-- Quando alguém sair da loja, desmarque "ativo" no usuário em vez de apagar: apagar o usuário apaga
-  também o histórico dele.
+- Quando alguém sair da loja, desmarque "ativo" no usuário. O painel não deixa apagar quem tem
+  histórico, porque os registros iriam junto.
 
 ## Em aberto
 

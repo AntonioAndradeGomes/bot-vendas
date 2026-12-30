@@ -18,6 +18,7 @@ http://127.0.0.1:8000/admin/.
 | `static/painel/marcar-todos.js` | O "Marcar todos" da página de apagar categoria |
 | `apps/products/filters.py` e `templates/admin/multiple_filter.html` | Filtro com várias opções |
 | `apps/products/admin.py` | Miniatura, preço em reais, imagem atual e exclusão de categoria e marca |
+| `apps/history/admin.py` | Página do histórico |
 | `tests/test_admin_theme.py` | Testes do tema |
 
 O `"jazzmin"` vem antes do `"django.contrib.admin"` no `INSTALLED_APPS`. Sem essa ordem, o Django usa os
@@ -70,6 +71,21 @@ cadastro, sem marca (já vem marcado), ou apagar todos de vez.
   `apps/products/models.py`. Um `delete()` comum no código nunca apaga produtos.
 - As páginas saem do `ProductGroupAdmin`, em `apps/products/admin.py`.
 
+## Histórico
+
+O item "Histórico", no menu, lista tudo que foi criado, alterado e apagado pelo painel, do mais recente
+para o mais antigo: data e hora, usuário, ação, tipo, item e informações.
+
+- **Filtros**: ação, tipo e usuário, além da navegação por data. A busca procura pelo item ou usuário.
+- **Informações**: nas alterações, mostra quais campos mudaram, sem o valor de antes e o de depois.
+- **Link**: o nome do item abre a página dele, se ele ainda existir.
+- **Só para consulta**: nem o administrador edita ou apaga um registro. Por isso, o painel também recusa
+  apagar um usuário que tenha histórico; desmarque "ativo" nele.
+- **Quem vê**: administradores e quem tiver a permissão de visualizar registro do histórico.
+
+Usa a tabela `django_admin_log`, que o Django já grava. O que é feito fora do painel, como por um script,
+não aparece. O mesmo vale para o que o bot fizer no futuro, a menos que ele grave o próprio registro.
+
 ## Ícones
 
 | Item | Ícone |
@@ -78,6 +94,7 @@ cadastro, sem marca (já vem marcado), ou apagar todos de vez.
 | Produtos | `fas fa-bag-shopping` |
 | Categorias | `fas fa-layer-group` |
 | Marcas | `fas fa-tag` |
+| Histórico | `fas fa-clock-rotate-left` |
 | App de autenticação | `fas fa-shield-halved` |
 | Usuários | `fas fa-user` |
 | Grupos | `fas fa-users` |

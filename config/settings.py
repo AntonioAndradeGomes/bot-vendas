@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Apps do projeto
     "apps.products",
+    "apps.history",
 ]
 
 if DEBUG:
@@ -170,6 +171,7 @@ JAZZMIN_SETTINGS = {
         "products.Product",
         "products.Category",
         "products.Brand",
+        "admin",
         "auth",
     ],
     # Todo app e model novo no painel precisa de um ícone: https://fontawesome.com/search?ic=free
@@ -178,6 +180,8 @@ JAZZMIN_SETTINGS = {
         "products.Product": "fas fa-bag-shopping",
         "products.Category": "fas fa-layer-group",
         "products.Brand": "fas fa-tag",
+        "admin": "fas fa-clock-rotate-left",
+        "admin.LogEntry": "fas fa-clock-rotate-left",
         "auth": "fas fa-shield-halved",
         "auth.User": "fas fa-user",
         "auth.Group": "fas fa-users",

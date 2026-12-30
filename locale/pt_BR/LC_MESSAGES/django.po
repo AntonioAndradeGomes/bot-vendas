@@ -24,3 +24,12 @@ msgstr "Anterior"
 
 msgid "Next"
 msgstr "Próxima"
+
+msgid "log entry"
+msgstr "registro do histórico"
+
+msgid "log entries"
+msgstr "histórico"
+
+msgid "action flag"
+msgstr "ação"

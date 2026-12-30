@@ -15,6 +15,7 @@ Quando uma decisão mudar, atualize esta página e o fluxo correspondente no mes
 | Apagar uma marca | A pessoa escolhe entre deixar todos os produtos dela sem marca (o padrão) ou apagar todos |
 | Filtro de produtos | Aceita várias categorias e várias marcas ao mesmo tempo. Dentro de cada filtro vale "ou"; entre categoria e marca vale "e". Vale para o painel e para o catálogo |
 | Registro de quem criou | O histórico do painel guarda o usuário que criou cada produto, categoria e marca. A página de cada item mostra "Criado por" |
+| Histórico | Uma página do painel mostra tudo que foi criado, alterado e apagado, com usuário, data, hora e informações. Só para consulta: ninguém edita nem apaga um registro, e usuário com histórico não pode ser apagado |
 | Tirar um produto do catálogo | Desmarcar "ativo", sem apagar |
 | Criação do pedido | Em "Confirmar pedido", antes do pagamento |
 | Pedido novo com outro pendente | O antigo é cancelado |
