@@ -24,6 +24,9 @@ admin.site.site_header = "Administração"
 admin.site.site_title = "Administração"
 admin.site.index_title = "Administração"
 
+# Tira o botão "Mostrar contagem" dos filtros em todas as listas
+admin.ModelAdmin.show_facets = admin.ShowFacets.NEVER
+
 urlpatterns = [
     path("admin/", admin.site.urls),
 ]

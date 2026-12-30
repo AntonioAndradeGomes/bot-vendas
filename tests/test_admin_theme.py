@@ -61,3 +61,13 @@ def test_changelist_actions_are_in_portuguese(admin_client):
 
     assert "Escolha uma opção" in content
     assert "Select an option" not in content
+
+
+@pytest.mark.parametrize("changelist", ["products_product_changelist", "auth_user_changelist"])
+def test_filters_have_no_count_button(admin_client, changelist):
+    ProductFactory()
+
+    content = admin_client.get(reverse(f"admin:{changelist}")).content.decode()
+
+    assert "Mostrar contagem" not in content
+    assert "_facets" not in content
