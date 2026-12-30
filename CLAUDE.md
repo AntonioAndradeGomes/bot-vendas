@@ -24,7 +24,8 @@ Responda, comente e documente em português do Brasil.
 - `templates/`: páginas; parciais do HTMX começam com `_`
 - `static/`: CSS, JavaScript e imagens do projeto; os do painel ficam em `static/painel/`
 - `locale/`: traduções do que o Django e o Jazzmin deixam em inglês
-- `tests/`: testes, espelhando `apps/`
+- `tools/`: ferramentas de desenvolvimento, fora da loja, como o gerador do diagrama do banco
+- `tests/`: testes, espelhando `apps/` e `tools/`
 - `doc/`: documentação. As regras do negócio ficam em `doc/bot/`
 - `.claude/`: skills, agents, commands e hooks
 

@@ -53,7 +53,7 @@ INSTALLED_APPS = [
 ]
 
 if DEBUG:
-    INSTALLED_APPS += ["django_extensions", "apps.diagrams"]
+    INSTALLED_APPS += ["django_extensions", "tools.diagrams"]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

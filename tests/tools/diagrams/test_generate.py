@@ -5,9 +5,9 @@ import pytest
 from django.apps import apps
 from django.core.management import call_command
 
-from apps.diagrams.layout import Box, Diagram, Link, arrange
-from apps.diagrams.management.commands import gerar_diagramas
-from apps.diagrams.schema import class_diagram, database_diagram, er_diagram
+from tools.diagrams.layout import Box, Diagram, Link, arrange
+from tools.diagrams.management.commands import gerar_diagramas
+from tools.diagrams.schema import class_diagram, database_diagram, er_diagram
 
 # Sem django_db: o comando lê os models e não pode depender do banco.
 

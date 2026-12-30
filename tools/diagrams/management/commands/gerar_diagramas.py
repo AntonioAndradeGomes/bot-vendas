@@ -3,8 +3,8 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandParser
 
-from apps.diagrams.excalidraw import render
-from apps.diagrams.schema import all_diagrams
+from tools.diagrams.excalidraw import render
+from tools.diagrams.schema import all_diagrams
 
 DEFAULT_OUTPUT = Path("doc", "diagramas", "banco-de-dados.excalidraw")
 

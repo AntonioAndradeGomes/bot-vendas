@@ -4,7 +4,7 @@ import json
 import zlib
 from collections.abc import Sequence
 
-from apps.diagrams.layout import (
+from tools.diagrams.layout import (
     CHAR_WIDTH,
     HEADER_HEIGHT,
     LABEL_CHAR_WIDTH,

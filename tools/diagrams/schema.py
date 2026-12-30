@@ -7,7 +7,7 @@ from django.apps import apps
 from django.db import connection, models
 from django.db.migrations.recorder import MigrationRecorder
 
-from apps.diagrams.layout import Box, Diagram, Link
+from tools.diagrams.layout import Box, Diagram, Link
 
 type ModelClass = type[models.Model]
 
