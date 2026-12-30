@@ -149,6 +149,37 @@ body {
     white-space: nowrap;
 }
 
+/* Filtros com várias opções */
+.multiple-filter .form-select {
+    text-align: start;
+}
+
+.multiple-filter .multiple-filter-active {
+    border-color: var(--bs-primary);
+    font-weight: 600;
+}
+
+.multiple-filter .dropdown-menu {
+    min-width: 14rem;
+}
+
+.multiple-filter-options {
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.multiple-filter .dropdown-item {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    cursor: pointer;
+}
+
+.multiple-filter .form-check-input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
 /* Miniaturas de produtos e marcas */
 .admin-thumb {
     display: inline-flex;
@@ -192,7 +223,7 @@ body {
     display: none;
 }
 
-#products-group tbody:not(:has(tr))::after {
+.inline-group tbody:not(:has(tr))::after {
     content: "Nenhum produto cadastrado.";
     display: table-caption;
     padding: 1rem;

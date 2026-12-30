@@ -1,0 +1,32 @@
+{% load admin_urls %}
+<div class="col-12">
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% if action_checkbox_name %}
+      <input type="hidden" name="action" value="delete_selected">
+      {% for group in groups %}
+        <input type="hidden" name="{{ action_checkbox_name }}" value="{{ group.pk|stringformat:"d" }}">
+      {% endfor %}
+    {% endif %}
+    {% if is_popup %}<input type="hidden" name="{{ is_popup_var }}" value="1">{% endif %}
+    {% if to_field %}<input type="hidden" name="{{ to_field_var }}" value="{{ to_field }}">{% endif %}
+    <input type="hidden" name="post" value="yes">
+    <div class="card-body">
+      <p>
+        Você vai apagar {% if groups|length == 1 %}a {{ opts.verbose_name }}{% else %}as {{ opts.verbose_name_plural }}{% endif %}
+        <strong>{{ groups|join:", " }}</strong>.
+      </p>
+      {% if not products %}
+        <p class="mb-0">Nenhum produto será afetado.</p>
+      {% elif not can_delete_products %}
+        <p class="mb-0">Os produtos continuam cadastrados, sem essa {{ opts.verbose_name }}. Seu usuário não tem permissão para apagar produtos.</p>
+      {% else %}
+        {% include products_template %}
+      {% endif %}
+    </div>
+    <div class="card-footer">
+      <button type="submit" class="btn btn-danger">Apagar</button>
+      <a href="{% url opts|admin_urlname:'changelist' %}" class="btn btn-outline-secondary cancel-link">Cancelar</a>
+    </div>
+  </form>
+</div>
