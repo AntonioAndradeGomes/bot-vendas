@@ -1,12 +1,14 @@
 from django.contrib import admin
 from django.contrib.admin.models import ADDITION, CHANGE, DELETION, LogEntry
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Exists, Model, OuterRef, QuerySet
+from django.db.models import Exists, Model, OuterRef, Q, QuerySet
 from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.safestring import SafeString
 from django.utils.text import capfirst
+
+from apps.panel.filters import MultipleRelatedOnlyFilter, MultipleSimpleFilter
 
 # Texto, cor e ícone de cada ação
 ACTIONS = {
@@ -16,23 +18,47 @@ ACTIONS = {
 }
 
 
-class KindFilter(admin.SimpleListFilter):
-    """Tipo do item, só com os que aparecem no histórico."""
+class OperationFilter(MultipleSimpleFilter):
+    """Ação, com os mesmos nomes da coluna."""
+
+    title = "ação"
+    parameter_name = "operation"
+
+    def lookups(self, request: HttpRequest, model_admin: admin.ModelAdmin) -> list[tuple[str, str]]:
+        return [(str(flag), text) for flag, (text, _, _) in ACTIONS.items()]
+
+    def queryset(self, request: HttpRequest, queryset: QuerySet[LogEntry]) -> QuerySet[LogEntry]:
+        if not self.selected:
+            return queryset
+        return queryset.filter(action_flag__in=[v for v in self.selected if v.isdecimal()])
+
+
+class KindFilter(MultipleSimpleFilter):
+    """Tipo do item: produto, categoria, marca, usuário, grupo..."""
 
     title = "tipo"
     parameter_name = "kind"
 
     def lookups(self, request: HttpRequest, model_admin: admin.ModelAdmin) -> list[tuple[str, str]]:
-        kinds = ContentType.objects.filter(logentry__isnull=False).distinct()
-        options = [(f"{kind.app_label}.{kind.model}", capfirst(kind.name)) for kind in kinds]
-        return sorted(options, key=lambda option: option[1])
+        # Todos os cadastros do painel, mesmo sem registro ainda
+        options = {
+            model._meta.label_lower: capfirst(str(model._meta.verbose_name))
+            for model in model_admin.admin_site._registry
+            if model is not LogEntry
+        }
+        # E o que saiu do painel, mas deixou registro
+        for kind in ContentType.objects.filter(logentry__isnull=False).distinct():
+            options.setdefault(f"{kind.app_label}.{kind.model}", capfirst(kind.name))
+        return sorted(options.items(), key=lambda option: option[1])
 
     def queryset(self, request: HttpRequest, queryset: QuerySet[LogEntry]) -> QuerySet[LogEntry]:
-        value = self.value()
-        if not value:
+        if not self.selected:
             return queryset
-        app_label, _, model = value.partition(".")
-        return queryset.filter(content_type__app_label=app_label, content_type__model=model)
+        condition = Q(pk__in=[])
+        for value in self.selected:
+            app_label, _, model = value.partition(".")
+            condition |= Q(content_type__app_label=app_label, content_type__model=model)
+        return queryset.filter(condition)
 
 
 @admin.register(LogEntry)
@@ -45,7 +71,7 @@ class LogEntryAdmin(admin.ModelAdmin):
 
     list_display = ["when", "user", "action", "kind", "item", "details"]
     list_display_links = None
-    list_filter = ["action_flag", KindFilter, ("user", admin.RelatedOnlyFieldListFilter)]
+    list_filter = [OperationFilter, KindFilter, ("user", MultipleRelatedOnlyFilter)]
     list_per_page = 50
     list_select_related = ["user", "content_type"]
     search_fields = ["object_repr", "user__username", "user__first_name", "user__last_name"]

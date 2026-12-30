@@ -11,12 +11,14 @@ http://127.0.0.1:8000/admin/.
 | `config/settings.py`, no fim | `JAZZMIN_SETTINGS` (nome, ícones, menu) e `JAZZMIN_UI_TWEAKS` (cores e botões) |
 | `static/painel/painel.css` | Ajustes de visual por cima do tema |
 | `static/painel/logo.svg` e `icone.png` | Logo do menu e do login, e ícone da aba do navegador |
-| `templates/admin/base_site.html` | Tira o rodapé do Jazzmin |
+| `templates/admin/base_site.html` | Tira o rodapé do Jazzmin e entrega os textos de ajuda à página |
 | `templates/admin/index.html` | Tira o caminho da página inicial, que repetia o título |
 | `locale/pt_BR/LC_MESSAGES/django.po` | Textos que o Jazzmin e o Django deixam em inglês |
 | `templates/admin/products/` | Páginas de apagar categoria e marca, com a escolha sobre os produtos |
 | `static/painel/marcar-todos.js` | O "Marcar todos" da página de apagar categoria |
-| `apps/products/filters.py` e `templates/admin/multiple_filter.html` | Filtro com várias opções |
+| `apps/panel/filters.py` e `templates/admin/multiple_filter.html` | Filtros com várias opções |
+| `apps/panel/help.py` | Textos do ícone "i" de ajuda |
+| `static/painel/ajuda.js` e `templates/admin/search_form.html` | Colocam o "i" na página e nos filtros |
 | `apps/products/admin.py` | Miniatura, preço em reais, imagem atual e exclusão de categoria e marca |
 | `apps/history/admin.py` | Página do histórico |
 | `tests/test_admin_theme.py` | Testes do tema |
@@ -71,20 +73,31 @@ cadastro, sem marca (já vem marcado), ou apagar todos de vez.
   `apps/products/models.py`. Um `delete()` comum no código nunca apaga produtos.
 - As páginas saem do `ProductGroupAdmin`, em `apps/products/admin.py`.
 
+## Ícone de ajuda
+
+O "i" ao lado do título da lista, dos filtros, das colunas e dos campos explica cada um. O texto aparece
+ao passar o mouse, ou ao tocar no celular.
+
+- Os textos ficam em `HELP_TEXTS`, no `apps/panel/help.py`, por cadastro e nome do campo ou da coluna. O
+  nome vazio é a própria lista, e `filter:nome` vale só para o filtro.
+- Sem texto ali, o painel usa o `help_text` do model.
+- Ao criar um cadastro, coluna, campo ou filtro no painel, escreva o texto: `tests/panel/test_help.py`
+  falha se faltar algum.
+
 ## Histórico
 
-O item "Histórico", no menu, lista tudo que foi criado, alterado e apagado pelo painel, do mais recente
-para o mais antigo: data e hora, usuário, ação, tipo, item e informações.
+O item "Histórico", no menu, lista tudo que foi criado, alterado e apagado pelo painel, inclusive
+usuários e grupos. O mais recente vem primeiro, com data e hora, usuário, ação, tipo, item e informações.
 
-- **Filtros**: ação, tipo e usuário, além da navegação por data. A busca procura pelo item ou usuário.
+- **Filtros**: ação, tipo e usuário, cada um com várias opções, além da navegação por data. A busca procura pelo item ou usuário.
 - **Informações**: nas alterações, mostra quais campos mudaram, sem o valor de antes e o de depois.
 - **Link**: o nome do item abre a página dele, se ele ainda existir.
 - **Só para consulta**: nem o administrador edita ou apaga um registro. Por isso, o painel também recusa
   apagar um usuário que tenha histórico; desmarque "ativo" nele.
 - **Quem vê**: administradores e quem tiver a permissão de visualizar registro do histórico.
 
-Usa a tabela `django_admin_log`, que o Django já grava. O que é feito fora do painel, como por um script,
-não aparece. O mesmo vale para o que o bot fizer no futuro, a menos que ele grave o próprio registro.
+Usa a tabela `django_admin_log`, que o Django já grava. O que é feito fora do painel, como por um script
+ou pelo `createsuperuser`, não aparece. O mesmo vale para o que o bot fizer no futuro, a menos que ele grave o próprio registro.
 
 ## Ícones
 
@@ -112,7 +125,8 @@ não aparece. O mesmo vale para o que o bot fizer no futuro, a menos que ele gra
 
 Para mostrar uma imagem na lista, siga o `render_thumbnail`, em `apps/products/admin.py`.
 
-Para um filtro com várias opções, use `("campo", MultipleRelatedFilter)` no `list_filter`.
+Para um filtro com várias opções, use `("campo", MultipleRelatedFilter)` no `list_filter`, ou herde de
+`MultipleSimpleFilter` quando as opções não vêm de uma relação. Os dois ficam em `apps/panel/filters.py`.
 
 ### Mudar cores ou logo
 

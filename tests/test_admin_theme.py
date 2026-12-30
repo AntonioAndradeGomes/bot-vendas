@@ -26,7 +26,7 @@ def test_icons_point_to_existing_apps_and_models():
             apps.get_app_config(key)
 
 
-@pytest.mark.parametrize("key", ["site_logo", "site_icon", "custom_css"])
+@pytest.mark.parametrize("key", ["site_logo", "site_icon", "custom_css", "custom_js"])
 def test_theme_files_exist(key):
     assert finders.find(settings.JAZZMIN_SETTINGS[key])
 

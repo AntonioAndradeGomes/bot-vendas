@@ -16,7 +16,8 @@ from django.utils.formats import number_format
 from django.utils.html import format_html
 from django.utils.safestring import SafeString, mark_safe
 
-from .filters import MultipleRelatedFilter
+from apps.panel.filters import MultipleRelatedFilter
+
 from .models import Brand, Category, Product
 
 
@@ -91,6 +92,7 @@ class ReadOnlyProductInline(admin.TabularInline):
 
 class CategoryProductInline(ReadOnlyProductInline):
     model = Product.categories.through
+    help_model = Product
     fields = ["thumbnail", "name_link", "brand_name", "unit", "sku", "formatted_price", "is_active"]
     readonly_fields = [
         "thumbnail",

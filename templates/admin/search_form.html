@@ -1,0 +1,11 @@
+{% extends "admin/search_form.html" %}
+{% load jazzmin panel_help %}
+
+{# Os mesmos filtros do Jazzmin, cada um com o seu ícone de ajuda #}
+{% block filters %}
+  {% if cl.has_filters %}
+    {% for spec in cl.filter_specs %}
+      <div class="filter-with-help">{% jazzmin_list_filter cl spec %}{% filter_help cl spec %}</div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

@@ -82,9 +82,15 @@ def test_filters_by_action_user_and_kind(admin_client, admin_user, maria):
     def names(**params):
         return {name for _, name in listed(admin_client.get(URL, params))}
 
-    assert names(action_flag__exact=ADDITION) == {"Pano", "Cozinha"}
+    assert names(operation=ADDITION) == {"Pano", "Cozinha"}
+    assert names(operation=[ADDITION, CHANGE]) == {"Pano", "Balde", "Cozinha"}
+    assert names(operation=[CHANGE, DELETION]) == {"Balde"}
+    assert names(operation="invalido") == set()
     assert names(user__id__exact=maria.pk) == {"Balde", "Cozinha"}
     assert names(kind="products.product") == {"Pano", "Balde"}
+    assert names(kind=["products.product", "products.category"]) == {"Pano", "Balde", "Cozinha"}
+    assert names(kind=["products.category", "auth.user"]) == {"Cozinha"}
+    assert names(user__id__exact=[maria.pk, admin_user.pk]) == {"Pano", "Balde", "Cozinha"}
     assert names(kind="products.product", user__id__exact=maria.pk) == {"Balde"}
     assert names(kind="invalido") == set()
 
@@ -128,3 +134,35 @@ def test_user_with_history_cannot_be_deleted_in_the_admin(admin_client, maria):
 
     assert response.status_code == 403
     assert LogEntry.objects.filter(user=maria).exists()
+
+
+def test_history_includes_users_and_groups(admin_client, django_user_model):
+    password = "senha-de-teste-123"
+    admin_client.post(
+        reverse("admin:auth_user_add"),
+        {
+            "username": "joana",
+            "usable_password": "true",
+            "password1": password,
+            "password2": password,
+        },
+    )
+    admin_client.post(reverse("admin:auth_group_add"), {"name": "Atendentes"})
+    joana = django_user_model.objects.get(username="joana")
+    admin_client.post(reverse("admin:auth_user_delete", args=[joana.pk]), {"post": "yes"})
+
+    response = admin_client.get(URL)
+
+    entries = [(e.object_repr, e.action_flag) for e in response.context["cl"].result_list]
+    assert entries == [("joana", DELETION), ("Atendentes", ADDITION), ("joana", ADDITION)]
+    content = response.content.decode()
+    assert "Usuário" in content
+    assert "Grupo" in content
+    assert password not in content
+
+
+@pytest.mark.parametrize("kind", ["auth.user", "auth.group"])
+def test_kind_filter_offers_users_and_groups_before_any_record(admin_client, kind):
+    content = admin_client.get(URL).content.decode()
+
+    assert f'value="{kind}"' in content

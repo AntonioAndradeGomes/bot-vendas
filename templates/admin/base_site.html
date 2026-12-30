@@ -1,4 +1,5 @@
 {% extends "admin/base.html" %}
+{% load panel_help %}
 
-{# O rodapé do Jazzmin traz a versão dele e um "Copyright" sem dono. #}
-{% block footer %}{% endblock %}
+{# O rodapé do Jazzmin traz a versão dele e um "Copyright" sem dono. No lugar, vai a ajuda da página. #}
+{% block footer %}{% help_data %}{% endblock %}

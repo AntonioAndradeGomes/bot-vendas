@@ -1,4 +1,4 @@
-{# Filtro com várias opções. Usado pelo MultipleRelatedFilter, de apps/products/filters.py #}
+{# Filtro com várias opções. Usado pelos filtros de apps/panel/filters.py #}
 <div class="dropdown multiple-filter">
   <button type="button" class="form-select{% if spec.selected_count %} multiple-filter-active{% endif %}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
     {{ title|capfirst }}{% if spec.selected_count %} ({{ spec.selected_count }}){% endif %}
@@ -9,7 +9,7 @@
         {% if choice.name %}
           <label class="dropdown-item">
             <input type="checkbox" class="form-check-input" form="changelist-search" name="{{ choice.name }}" value="{{ choice.value }}"{% if choice.selected %} checked{% endif %}>
-            {% if choice.name == spec.lookup_kwarg_isnull %}{{ spec.empty_label }}{% else %}{{ choice.display }}{% endif %}
+            {% if spec.lookup_kwarg_isnull and choice.name == spec.lookup_kwarg_isnull %}{{ spec.empty_label }}{% else %}{{ choice.display }}{% endif %}
           </label>
         {% endif %}
       {% endfor %}

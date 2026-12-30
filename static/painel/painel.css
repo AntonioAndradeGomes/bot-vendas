@@ -265,3 +265,25 @@ body {
     border-start-end-radius: var(--bs-border-radius);
     border-end-end-radius: var(--bs-border-radius);
 }
+
+/* Ícone de ajuda */
+.help-icon {
+    padding: 0 .25rem;
+    border: 0;
+    background: none;
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: help;
+}
+
+.help-icon:hover,
+.help-icon:focus-visible {
+    color: var(--bs-link-color);
+}
+
+.filter-with-help {
+    display: inline-flex;
+    align-items: center;
+}

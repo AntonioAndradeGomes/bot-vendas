@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # Apps do projeto
+    "apps.panel",
     "apps.products",
     "apps.history",
 ]
@@ -188,6 +189,7 @@ JAZZMIN_SETTINGS = {
     },
     "changeform_format": "single",
     "custom_css": "painel/painel.css",
+    "custom_js": "painel/ajuda.js",
 }
 
 JAZZMIN_UI_TWEAKS = {
